@@ -20,3 +20,10 @@
 - lib/player.ts에서 Supabase getUser와 Google 인증 정보를 확인한다. 공식전 API에서는 requirePlayer로 닉네임까지 확인한 뒤 서버가 반환한 ID를 사용한다.
 - tests/profile.test.ts 포함 Vitest 13건, e2e/profile.spec.ts 포함 모바일·데스크톱 8건, lint, typecheck, build 통과. 로그인 상태의 폼은 모의 응답으로, 비로그인 거절은 실제 Route Handler로 확인했다. supabase/tests/profile.sql에서 로컬 DB 고유 제약과 권한을 확인하고 롤백했다.
 - 실제 계정의 닉네임은 지정하지 않았다. 다음 검증은 Google 로그인 후 사용자가 정한 공개 이름의 저장과 재조회다. 이후 공식전 제출 경로에 requirePlayer를 적용한다.
+
+## 2026-12-30 작업 종료 및 다음 시작점
+
+- 사용자가 실제 닉네임 등록을 완료했다. 원격 DB 읽기 전용 조회에서 Google 인증과 연결된 닉네임 보유 프로필 1건을 확인했다. 실명, 이메일, 닉네임, 비밀값은 기록하지 않았다. 등록 후 새로고침 시 화면 표시는 실제 계정에서 별도 확인하지 않았다.
+- GitHub main에는 bd9c730까지 반영했다. 닉네임 및 서버 인증 구현 948fb10과 이 인계 기록은 로컬에 커밋했다.
+- 다음 작업은 GenRank_SPEC.md 3.2절과 6절을 기준으로 GenRank API v2의 실제 한국 전국 지수 응답을 확인하는 것이다. 질문과 대상 ID, 서비스별 추천 순서, 측정 주, 결측 처리부터 확인하고 로컬 DB에서 스냅샷 수집과 M1 집계 테스트를 진행한다. 아직 수집·채점·자동 정산은 구현하지 않았다.
+- 공식전 API 구현 시 requirePlayer를 사용한다. 운영 배포 전 OAuth 복귀 주소와 외부 사용자 로그인, 세션 만료를 검증한다.
