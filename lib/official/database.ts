@@ -14,3 +14,23 @@ export function localDatabase() {
     connect_timeout: 3,
   });
 }
+
+let pool: ReturnType<typeof localDatabase> | undefined;
+export function gameDatabase() {
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production")
+    throw Error("Preview excluded");
+  if (!pool) {
+    if (process.env.VERCEL_ENV === "production") {
+      const url = process.env.GAME_DATABASE_URL;
+      if (!url) throw Error("Production database not configured");
+      pool = postgres(url, {
+        ssl: "verify-full",
+        prepare: false,
+        max: 2,
+        idle_timeout: 10,
+        connect_timeout: 5,
+      });
+    } else pool = localDatabase();
+  }
+  return pool;
+}

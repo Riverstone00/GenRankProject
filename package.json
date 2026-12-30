@@ -14,7 +14,9 @@
     "db:stop": "supabase stop",
     "sync:local": "tsx --env-file=.env.local scripts/sync.ts",
     "rounds:local": "tsx --env-file=.env.local scripts/open-rounds.ts",
-    "test:official": "tsx --env-file=.env.local scripts/check-official.ts"
+    "test:official": "tsx --env-file=.env.local scripts/check-official.ts",
+    "weekly:local": "tsx --env-file=.env.local scripts/weekly.ts",
+    "test:weekly": "tsx --env-file=.env.local scripts/check-weekly.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -29,6 +29,7 @@ type Result = {
 
 const active = (q: Question) =>
   q.status === "active" && !q.replaced_by && q.region_id === null;
+export class RetiredQuestion extends Error {}
 export function normalize(
   data: Result,
   category: string,
@@ -36,6 +37,14 @@ export function normalize(
   week?: string,
 ): Snapshot {
   const { meta, question, models, responses } = data;
+  if (
+    question?.slug === slug &&
+    meta?.language === "ko" &&
+    meta.scope === "national" &&
+    (!week || meta.week_start === week) &&
+    (question.status === "retired" || question.replaced_by)
+  )
+    throw new RetiredQuestion("질문 폐지 또는 대체");
   if (
     meta.language !== "ko" ||
     meta.scope !== "national" ||

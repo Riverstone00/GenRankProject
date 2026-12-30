@@ -21,6 +21,9 @@ type Row = {
   answers: string[];
   base: Snapshot;
   past: Snapshot[];
+  result: Snapshot | null;
+  reason: string | null;
+  services: string[];
   seen: boolean;
   choice: string | null;
   updated: Date | null;
@@ -52,7 +55,7 @@ async function rows(
     Row[]
   >`select i.id,r.mode,r.target_week::text target,r.closes_at closes,r.status,
  public.accepting_plays(r.status,r.opens_at,r.closes_at,statement_timestamp()) as open,
- i.points,i.answers,s.responses as base,p.choice,p.updated_at updated,p.submitted_at submitted,p.revision,
+ i.points,i.answers,i.services,i.void_reason reason,rs.responses result,s.responses as base,p.choice,p.updated_at updated,p.submitted_at submitted,p.revision,
  p.request_id request,p.verdict,p.eligible,
  coalesce((select sum(delta)::int from public.ledger l where l.item_id=i.id and l.user_id=${user}),0) as "pointsPaid",
  coalesce(p.display_order,array(select x from unnest(i.candidates) x order by hashtextextended(x||i.id::text||${user},0))) candidates,
@@ -65,7 +68,7 @@ async function rows(
  and h.week_start between r.base_week-21 and r.base_week-7 and h.responses->>'prompt'=s.responses->>'prompt'
  order by h.week_start desc,h.revision desc) old) end past
  from public.items i join public.rounds r on r.id=i.round_id join public.snapshots s on s.id=i.base_snapshot
- left join public.plays p on p.item_id=i.id and p.user_id=${user}
+ left join public.snapshots rs on rs.id=i.result_snapshot left join public.plays p on p.item_id=i.id and p.user_id=${user}
  where r.mode=${mode} and r.opens_at<=statement_timestamp() and r.status<>'scheduled'
  ${id ? sql`and i.id=${id}` : history ? sql`and p.choice is not null` : sql`and r.target_week=(select max(target_week) from public.rounds where mode=${mode} and opens_at<=now() and status<>'scheduled')`}
  order by r.target_week desc,i.slug`;
@@ -107,6 +110,27 @@ function view(row: Row) {
               : "closed"
           : row.verdict,
     paid: row.pointsPaid,
+    ...(prediction && row.choice && row.reason ? { reason: row.reason } : {}),
+    ...(prediction &&
+    row.result &&
+    row.choice &&
+    ["hit", "miss"].includes(row.verdict ?? "")
+      ? {
+          actual: row.candidates.map((id) => ({
+            name: totals.find((t) => t.id === id)!.name,
+            count:
+              tally(
+                row.result!.services.filter((s) => row.services.includes(s.id)),
+              ).find((t) => t.id === id)?.count ?? 0,
+            correct: row.answers.includes(id),
+          })),
+          resultSource:
+            "https://www.genrank.com/ko-kr/q/" +
+            row.base.slug +
+            "?week=" +
+            row.target,
+        }
+      : {}),
     weeks: prediction ? weeks : [],
     options: row.candidates.map((id) => {
       const entry = totals.find((t) => t.id === id)!;
@@ -185,8 +209,10 @@ export async function submit(
  where user_id=${uid} and item_id=${id}`;
   } else {
     // The local Supabase instance has no OAuth identities. Mirror the verified UUID only.
-    await sql`insert into auth.users(id) values(${uid}) on conflict(id) do nothing`;
-    await sql`insert into public.profiles(id,nickname) values(${uid},${player.nickname}) on conflict(id) do nothing`;
+    if (!process.env.VERCEL_ENV)
+      await sql`insert into auth.users(id) values(${uid}) on conflict(id) do nothing`;
+    if (!process.env.VERCEL_ENV)
+      await sql`insert into public.profiles(id,nickname) values(${uid},${player.nickname}) on conflict(id) do nothing`;
     const hit = mode === "quiz" && row.answers.includes(input.optionId);
     await sql`insert into public.plays(user_id,item_id,choice,display_order,eligible,verdict,request_id)
  values(${uid},${id},${input.optionId},${row.candidates},true,${mode === "prediction" ? "pending" : hit ? "hit" : "miss"},${input.requestId})`;

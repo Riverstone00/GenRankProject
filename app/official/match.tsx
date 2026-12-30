@@ -227,6 +227,26 @@ export function Match({
             <h2>{i.prompt}</h2>
             <p>내 선택 · {choiceName(i)}</p>
             <small>최종 저장 {time(i.updated!)}</small>
+            {i.reason && <p>{i.reason}</p>}
+            {i.actual && (
+              <details>
+                <summary>결과와 지급 점수 · {i.paid}점</summary>
+                <p>기준: {date(i.target)} · 게임 집계</p>
+                {i.actual.map((o) => (
+                  <p key={o.name}>
+                    {o.name} · {o.count}곳 {o.correct && " · 정답"}
+                  </p>
+                ))}
+                <a
+                  className="source"
+                  href={i.resultSource}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GenRank 질문 원문 ↗
+                </a>
+              </details>
+            )}
             {!closed(i) && (
               <Link href={"/predict?item=" + i.id} className="sub">
                 예측 수정하기

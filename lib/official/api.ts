@@ -1,22 +1,24 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { requirePlayer, reply, unavailable } from "../player";
-import { localDatabase } from "./database";
+import { gameDatabase } from "./database";
 import { list, submit, GameError, type Mode } from "./game";
-let db: ReturnType<typeof localDatabase> | undefined;
+let db: ReturnType<typeof gameDatabase> | undefined;
 const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 export type Context = { params: Promise<{ id: string }> };
 export async function handle(req: Request, mode: Mode, id?: string) {
   const player = await requirePlayer();
   if (player instanceof Response) return player;
-  if (process.env.VERCEL || !process.env.PRACTICE_DB_PASSWORD)
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production")
     return unavailable();
   if (id !== undefined && !uuid.test(id))
     return reply({ error: "문항이 없습니다." }, 404);
   const key = (await cookies()).get("practice-session")?.value;
   const session = key && uuid.test(key) ? key : null;
-  db ??= localDatabase();
+  if (!process.env.VERCEL && !process.env.PRACTICE_DB_PASSWORD)
+    return unavailable();
   try {
+    db ??= gameDatabase();
     if (req.method === "GET") {
       const history = new URL(req.url).searchParams.get("history") === "1";
       let items = await list(db, player.id, session, mode, id, history);

@@ -731,3 +731,76 @@ blockquote {
     font-size: 13px;
   }
 }
+
+.standings h1,
+.my-rank {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.standings h1 svg,
+.mine,
+.standings .roundLine b {
+  color: var(--purple);
+}
+.standings .roundLine {
+  margin: 22px 0 12px;
+}
+.standings select {
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+}
+.standings .steps button {
+  flex: 1;
+}
+.my-rank {
+  justify-content: space-between;
+  background: var(--ink);
+  color: white;
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+.my-rank b {
+  color: var(--lime);
+}
+.standings table {
+  background: white;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 14px 0;
+  table-layout: fixed;
+  font-size: 15px;
+}
+.standings th,
+.standings td {
+  text-align: center;
+  padding: 15px 4px;
+  border-bottom: 1px solid var(--line);
+  width: 18%;
+}
+.standings th {
+  font-size: 13px;
+  color: var(--muted);
+}
+.standings :is(td, th):nth-child(2) {
+  width: 46%;
+  text-align: left;
+  word-break: break-all;
+}
+.standings td:last-child,
+.mine {
+  font-weight: bold;
+}
+@media (max-width: 400px) {
+  header nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  header .logo {
+    font-size: 18px;
+  }
+}
