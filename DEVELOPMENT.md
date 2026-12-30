@@ -13,3 +13,10 @@
 - app/account.tsx와 app/page.tsx에 로그인 상태 표시와 현재 세션 로그아웃을 연결했다. 화면의 상태는 표시용이며 공식 참여 권한은 서버에서 검증해야 한다.
 - lint, typecheck, build, Vitest 8건, Playwright 4건 통과. 학교 Google 계정으로 실제 콜백과 새로고침 후 로그인 유지를 확인했다. 로그아웃 후 새로고침에서 비회원 상태를 확인했고 원격 Auth 세션은 0개였다.
 - 다음 단계는 닉네임 등록과 서버 인증 검사다. 장시간 세션 갱신, 만료 후 복귀, 배포 도메인과 일반 외부 사용자 로그인은 별도 검증이 필요하다.
+
+## 닉네임 등록 및 서버 인증
+
+- app/account.tsx와 app/api/me/profile/route.ts에서 본인 닉네임 조회와 최초 등록을 연결했다. 앞뒤 공백 제거와 NFC 정규화 후 1~24자로 제한한다. 대소문자는 구분한다. 동일 계정의 같은 이름 재요청은 성공 처리하며 변경은 지원하지 않는다.
+- lib/player.ts에서 Supabase getUser와 Google 인증 정보를 확인한다. 공식전 API에서는 requirePlayer로 닉네임까지 확인한 뒤 서버가 반환한 ID를 사용한다.
+- tests/profile.test.ts 포함 Vitest 13건, e2e/profile.spec.ts 포함 모바일·데스크톱 8건, lint, typecheck, build 통과. 로그인 상태의 폼은 모의 응답으로, 비로그인 거절은 실제 Route Handler로 확인했다. supabase/tests/profile.sql에서 로컬 DB 고유 제약과 권한을 확인하고 롤백했다.
+- 실제 계정의 닉네임은 지정하지 않았다. 다음 검증은 Google 로그인 후 사용자가 정한 공개 이름의 저장과 재조회다. 이후 공식전 제출 경로에 requirePlayer를 적용한다.
