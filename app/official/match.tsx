@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Clock3, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Clock3, Check, CheckCircle2 } from "lucide-react";
 import type { GameItem, Mode } from "@/lib/official/game";
 import { Evidence } from "../evidence";
 import { Account } from "../account";
@@ -264,11 +264,16 @@ export function Match({
               <button
                 key={i.id}
                 disabled={busy}
+                aria-label={`${n + 1}번 문제, ${i.choice ? "제출 완료" : "미제출"}`}
                 aria-current={n === index ? "step" : undefined}
                 onClick={() => select(n)}
               >
                 {n + 1}
-                {i.choice ? " ✓" : ""}
+                {i.choice && (
+                  <span className="step-check" aria-hidden="true">
+                    <Check size={12} strokeWidth={3.5} />
+                  </span>
+                )}
               </button>
             ))}
           </div>
