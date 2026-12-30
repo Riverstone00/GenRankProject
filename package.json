@@ -11,7 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "e2e": "playwright test",
     "db:start": "supabase start",
-    "db:stop": "supabase stop"
+    "db:stop": "supabase stop",
+    "sync:local": "tsx --env-file=.env.local scripts/sync.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -32,6 +33,7 @@
     "eslint-config-next": "^16.5.3",
     "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
