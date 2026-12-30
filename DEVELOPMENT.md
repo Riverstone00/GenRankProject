@@ -41,3 +41,22 @@ npm.cmd run sync:local -- products-food-coffee coffee-brands-ko 2026-12-27
 - 12/20(7.2), 12/27(7.3) 모두 6개 서비스 응답을 저장했다. 재조회 시 두 건 모두 캐시 적중, 강제 갱신 후에도 각 1행이다. 독립 SQL 집계와 M1의 상위 네 후보 수가 각각 4·4·4·3, 4·3·3·3으로 일치했다.
 - lib/genrank/m1.ts와 tests/genrank.test.ts에서 서비스별 중복 제거, 후보 동결, 주차 검증, 공동 적중과 무효, 보기 섞기, 제출 전 응답 분리를 검사했다. 전체 Vitest 20건, 기존 Playwright 8건, lint, typecheck, build 통과.
 - 다음은 명세 4단계의 360px 비회원 퀴즈와 과거 체험이다. 현재 데이터와 채점 모듈은 화면에 연결되지 않았다. 서버에서 보기 순서를 세션에 저장하고 제출 후에만 출처·서비스별 근거·전주 차이를 반환한다. 운영 DB 동기화와 점수 지급은 별도 작업이다.
+
+## 4단계 비회원 게임 화면
+
+- 기존 세 커밋은 e9e4761까지 GitHub main에 반영했다. 이번 작업은 로컬용이다. 화면 이름은 픽로그(가칭)다.
+- app/page.tsx, categories, quiz, results, replay, actions.ts와 lib/practice.ts에 실제 스냅샷 기반 연습 흐름을 구현했다. 서버에서 후보 순서와 답을 저장하고 최초 제출 후에만 결과를 보여준다. 별도 practice_runs 테이블에 24시간 보관하며 만료 후 다음 시작 시 정리한다.
+- 로컬 Docker의 supabase_db_GenRankProject(127.0.0.1:54322)를 사용한다. 신규 환경은 로컬 마이그레이션 적용 후 .env.local의 PRACTICE_DB_PASSWORD에 로컬 DB 비밀번호를 설정한다. 운영용 비밀번호를 사용하지 않는다. Vercel에는 현재 연결하지 않는다.
+- 재현 데이터는 아래 명령으로 준비한다. 12/27 한국 주간 데이터에서 커피·PC 게임·스마트폰은 단일 정답, 음악 두 문항은 동률로 과거 체험에서만 제공한다.
+
+```powershell
+npm.cmd run sync:local -- products-food-coffee coffee-brands-ko 2026-12-27
+npm.cmd run sync:local -- products-food-coffee coffee-brands-ko 2026-12-13
+npm.cmd run sync:local -- content-gaming-pc gaming-pc-best-general-2 2026-12-27
+npm.cmd run sync:local -- products-electronics-phones electronics-phones-best-general-2 2026-12-27
+npm.cmd run sync:local -- software-entertainment-musicstreaming music-streaming-apps-ko 2026-12-27
+npm.cmd run sync:local -- software-entertainment-musicstreaming entertainment-musicstreaming-best-general-3 2026-12-27
+```
+
+- lint, typecheck, build, 단위 20건, Playwright 12건 통과. 360px와 1280px에서 두 분야 선택, 보기 순서 복원, 제출과 결과 격리, 다음 문제, 과거 체험을 확인했다. 자동 검사는 e2e/practice.spec.ts 참고.
+- 다음은 5단계 공식전 분리와 예측 저장이다. 연습에서 이미 본 문항은 공식 득점에서 제외해야 한다. 클라우드용 조회 경로와 운영 데이터 수집, 배포는 남아 있다.
