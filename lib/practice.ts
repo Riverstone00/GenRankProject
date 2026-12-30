@@ -1,4 +1,21 @@
 import "server-only";
+import { createClient } from "./supabase/server";
+
+async function replayUser(readOnly = false) {
+  const client = await createClient(readOnly);
+  const { data } = await client.auth.getUser();
+  return data.user?.id ?? null;
+}
+
+export async function completedReplay(ids: string[]) {
+  if (!ids.length) return new Map<string, string>();
+  const user = await replayUser(true);
+  if (!user) return new Map<string, string>();
+  const rows = await db<
+    { base_id: string; target_id: string }[]
+  >`select base_id,target_id from public.replay_completed where user_id=${user} and base_id in ${db(ids)}`;
+  return new Map(rows.map((row) => [row.base_id, row.target_id]));
+}
 import postgres from "postgres";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -100,8 +117,9 @@ export async function begin(mode: Mode, week: string, categories: string[]) {
   if (!tasks.length) return null;
   const session = await owner(true);
   await db`delete from public.practice_runs where expires_at<now()`;
+  const user = mode === "prediction" ? await replayUser() : null;
   const [run] =
-    await db`insert into public.practice_runs(owner_id,mode,tasks) values(${session},${mode},${db.json(tasks)}) returning id`;
+    await db`insert into public.practice_runs(owner_id,mode,tasks,replay_user) values(${session},${mode},${db.json(tasks)},${user}) returning id`;
   return run.id as string;
 }
 export async function loadPlay(id: string, index: number) {
@@ -133,6 +151,7 @@ export async function loadPlay(id: string, index: number) {
   );
   return {
     session,
+    mode: run.mode,
     base,
     target,
     prior,
@@ -145,8 +164,20 @@ export async function loadPlay(id: string, index: number) {
 export async function record(id: string, index: number, choice: string) {
   const play = await loadPlay(id, index);
   if (!play.options.some((o) => o.id === choice)) return false;
-  if (!play.choice)
-    await db`update public.practice_runs set choices=array_append(choices,${choice}::text) where id=${id} and owner_id=${play.session} and cardinality(choices)=${index} and expires_at>now()`;
+  if (!play.choice) {
+    const user = play.mode === "prediction" ? await replayUser() : null;
+    await db`with submitted as (
+      update public.practice_runs set replay_user=case when replay_user=${user} then replay_user end,
+      choices=array_append(choices,${choice}::text)
+      where id=${id} and owner_id=${play.session} and cardinality(choices)=${index} and expires_at>now()
+      returning tasks, choices, replay_user, mode
+    )
+    insert into public.replay_completed(user_id,base_id,target_id)
+    select replay_user,(task->>'base')::uuid,(task->>'target')::uuid
+    from submitted, jsonb_array_elements(tasks) task
+    where mode='prediction' and replay_user=${user} and cardinality(choices)=jsonb_array_length(tasks)
+    on conflict do nothing`;
+  }
   return true;
 }
 export function evaluate(play: Awaited<ReturnType<typeof loadPlay>>) {

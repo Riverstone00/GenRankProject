@@ -2,7 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export async function createClient() {
+export async function createClient(readOnly = false) {
   const store = await cookies();
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,6 +11,7 @@ export async function createClient() {
       cookies: {
         getAll: () => store.getAll(),
         setAll(values) {
+          if (readOnly) return; // Server components cannot set cookies.
           for (const { name, value, options } of values) {
             store.set(name, value, options);
           }

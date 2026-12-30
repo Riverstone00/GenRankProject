@@ -282,6 +282,16 @@ em {
 .pick span {
   flex: 1;
 }
+.pick .replay-done {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 4px;
+  margin-left: 10px;
+  color: var(--purple);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .pick > svg {
   color: var(--purple);
 }

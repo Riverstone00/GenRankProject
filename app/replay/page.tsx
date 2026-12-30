@@ -1,7 +1,13 @@
-import { available, catalog, dateLabel, topics } from "@/lib/practice";
+import {
+  available,
+  completedReplay,
+  catalog,
+  dateLabel,
+  topics,
+} from "@/lib/practice";
 import { start } from "../actions";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 export const dynamic = "force-dynamic";
 export default async function Replay({
   searchParams,
@@ -15,6 +21,7 @@ export default async function Replay({
   );
   const week = weeks.find((w) => w === query.week) ?? weeks[0];
   const items = available(rows, "prediction", week);
+  const completed = await completedReplay(items.map((i) => i.id));
   return (
     <main className="sheet">
       <div className="kicker">과거 회차 체험 · 연습</div>
@@ -39,23 +46,36 @@ export default async function Replay({
         <p className="box">연속 두 주의 기록을 준비하고 있어요.</p>
       )}
       <div className="stack">
-        {[...new Set(items.map((t) => t.base.category))].map((key) => (
-          <form action={start} key={key}>
-            <input type="hidden" name="mode" value="prediction" />
-            <input type="hidden" name="week" value={week} />
-            <input type="hidden" name="category" value={key} />
-            <button className="pick">
-              <span>
-                <b>{topics[key]}</b>
-                <small>
-                  {items.filter((i) => i.base.category === key).length}문제 ·{" "}
-                  기준: {dateLabel(week)}
-                </small>
-              </span>
-              <ArrowRight />
-            </button>
-          </form>
-        ))}
+        {[...new Set(items.map((t) => t.base.category))].map((key) => {
+          const group = items.filter((i) => i.base.category === key);
+          const done = group.every((i) => completed.get(i.id) === i.target);
+          return (
+            <form action={start} key={key}>
+              <input type="hidden" name="mode" value="prediction" />
+              <input type="hidden" name="week" value={week} />
+              <input type="hidden" name="category" value={key} />
+              <button className="pick">
+                <span>
+                  <b>{topics[key]}</b>
+                  {done && (
+                    <span className="replay-done">
+                      <CircleCheck
+                        size={15}
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      풀이 완료
+                    </span>
+                  )}
+                  <small>
+                    {group.length}문제 · 기준: {dateLabel(week)}
+                  </small>
+                </span>
+                <ArrowRight />
+              </button>
+            </form>
+          );
+        })}
       </div>
       <Link href="/categories" className="sub">
         이번 주 퀴즈로 이동
