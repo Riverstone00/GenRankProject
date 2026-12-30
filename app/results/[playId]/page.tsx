@@ -1,4 +1,5 @@
-import { excerpt } from "@/lib/genrank/excerpt";
+import { evidence } from "@/lib/genrank/evidence";
+import { Evidence } from "@/app/evidence";
 import Link from "next/link";
 import { dateLabel, evaluate, loadPlay } from "@/lib/practice";
 import { tally } from "@/lib/genrank/m1";
@@ -95,48 +96,13 @@ export default async function Result({
           GenRank 질문 원문 ↗
         </a>
       </div>
-      <details className="evidence">
-        <summary>
-          AI별 추천 순서와 답변
-          <span aria-hidden="true" />
-        </summary>
-        <p className="hint">
-          보기 안의 대상만 표시하며 숫자는 원문 추천 순서입니다.
-        </p>
-        {services.map((s) => {
-          const ranked = s.entities
-            .filter((e) => item.candidates.some((o) => o.id === e.id))
-            .sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
-
-          return (
-            <details key={s.id}>
-              <summary>{s.name}</summary>
-              <p>
-                {ranked
-                  .map(
-                    (e) =>
-                      (e.rank ? e.rank + "위" : "순서 미상") + " " + e.name,
-                  )
-                  .join(" · ") || "보기 중 언급 없음"}
-              </p>
-              <blockquote>
-                {excerpt(
-                  s.text,
-                  ranked.map((e) => e.name),
-                )}
-              </blockquote>
-              <a
-                className="source"
-                href={link + "?week=" + target.week}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {s.name} 답변 출처 ↗
-              </a>
-            </details>
-          );
-        })}
-      </details>
+      <Evidence
+        rows={evidence(
+          services,
+          item.candidates.map((c) => c.id),
+        )}
+        source={link + "?week=" + target.week}
+      />
       <Link
         className="action wide"
         href={

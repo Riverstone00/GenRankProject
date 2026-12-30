@@ -82,12 +82,19 @@ export default async function Home() {
             관심 분야를 고르고 AI 서비스들이 가장 자주 언급한 답을 맞혀 보세요.
           </p>
           <Link className="action lime" href="/categories">
-            퀴즈 시작하기 <ArrowRight />
+            연습 퀴즈 시작하기 <ArrowRight />
           </Link>
           <small>로그인 없이 연습 · 공식 점수 미반영</small>
         </div>
         <Art />
       </section>
+      <Link className="league" href="/official">
+        <div>
+          <h2>이번 주 공식 퀴즈</h2>
+          <p>모두 같은 문제에 도전해요. 정답당 10점!</p>
+        </div>
+        <ArrowRight />
+      </Link>
       <div className="pair">
         <Link className="mode" href="/replay">
           <History />
@@ -97,15 +104,16 @@ export default async function Home() {
           </div>
           <ArrowRight size={20} />
         </Link>
-        <div className="mode later">
+        <Link className="mode later" href="/predict">
           <CalendarClock />
           <div>
             <h2>
-              다음 주 예측 <small>준비 중</small>
+              다음 주 예측 <small>공식전</small>
             </h2>
-            <p>새 측정 결과가 나오면 정산하는 공식전이에요.</p>
+            <p>지난 4주를 보고 다음 주 1위를 예측해요.</p>
           </div>
-        </div>
+          <ArrowRight size={20} />
+        </Link>
       </div>
       {process.env.GOOGLE_AUTH_ENABLED === "true" && <Account />}
     </main>

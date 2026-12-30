@@ -15,7 +15,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             픽로그
           </Link>
           <nav>
-            <Link href="/categories">이번 주 퀴즈</Link>
+            <Link href="/categories">연습</Link>
+            <Link href="/official">공식전</Link>
+            <Link href="/predict">예측</Link>
             <Link href="/replay">
               <History size={17} />
               과거 체험
@@ -31,7 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           >
             출처: GenRank.com
           </a>
-          <span>한국 전국 지수 · 연습 모드</span>
+          <span>한국 전국 지수</span>
         </footer>
       </body>
     </html>

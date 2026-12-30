@@ -37,7 +37,10 @@ export async function catalog() {
   try {
     const rows = await db<
       Row[]
-    >`select distinct on(s.week_start,s.slug) s.id,s.responses from public.snapshots s join public.questions q using(slug) where q.active and s.status='valid' and s.responses ? 'services' order by s.week_start desc,s.slug,s.revision desc`;
+    >`select distinct on(s.week_start,s.slug) s.id,s.responses from public.snapshots s join public.questions q using(slug) where q.active and not exists (
+ select from public.items i join public.rounds r on r.id=i.round_id where i.slug=s.slug and r.target_week=s.week_start
+ and r.mode in ('quiz','prediction') and r.status in ('scheduled','open','closed','pending')
+) and s.status='valid' and s.responses ? 'services' order by s.week_start desc,s.slug,s.revision desc`;
     return rows.filter((r) => Object.hasOwn(topics, r.responses.category));
   } catch {
     return [];

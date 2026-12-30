@@ -4,7 +4,7 @@ declare
   a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid();
   s uuid; r uuid; i uuid;
   opts text[]:=array['a','b','c','d'];
-  w date:=current_date-extract(dow from current_date)::int;
+  w date:=date '2000-01-02';
 begin
   insert into auth.users(id) values(a),(b);
   insert into public.profiles(id,nickname) values(a,'fixture-a'),(b,'fixture-b');
@@ -40,12 +40,12 @@ begin
   exception when insufficient_privilege then null; end;
   reset role;
   insert into public.rounds(mode,base_week,target_week,opens_at,closes_at,status,rules_version)
-    values('prediction',w,w+7,now()-interval '1 hour',(w+7)::timestamp at time zone 'Asia/Seoul','open','v1') returning id into r;
+    values('prediction',w+36400,w+36407,now()-interval '1 hour',(w+36407)::timestamp at time zone 'Asia/Seoul','open','v1') returning id into r;
   insert into public.items(round_id,slug,candidates,services,base_snapshot,points)
     values(r,'fixture',opts,opts,s,20) returning id into i;
   insert into public.plays(user_id,item_id,choice,display_order,eligible) values(a,i,'a',opts,true);
   update public.plays set choice='b' where item_id=i;
-  update public.rounds set opens_at=now()-interval '10 days',base_week=w-7,target_week=w,
+  update public.rounds set opens_at=(w-7)::timestamp at time zone 'Asia/Seoul',base_week=w-7,target_week=w,
     closes_at=w::timestamp at time zone 'Asia/Seoul' where id=r;
   begin
     update public.plays set choice='c' where item_id=i;

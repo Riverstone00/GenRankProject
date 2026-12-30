@@ -60,3 +60,24 @@ npm.cmd run sync:local -- software-entertainment-musicstreaming entertainment-mu
 
 - lint, typecheck, build, 단위 20건, Playwright 12건 통과. 360px와 1280px에서 두 분야 선택, 보기 순서 복원, 제출과 결과 격리, 다음 문제, 과거 체험을 확인했다. 자동 검사는 e2e/practice.spec.ts 참고.
 - 다음은 5단계 공식전 분리와 예측 저장이다. 연습에서 이미 본 문항은 공식 득점에서 제외해야 한다. 클라우드용 조회 경로와 운영 데이터 수집, 배포는 남아 있다.
+
+## 5단계 공식전과 다음 주 예측
+
+- 기존 4단계와 해설 수정은 GitHub main 64c75c2까지 반영했다. 신규 공식전은 로컬 개발용이다.
+- /official, /predict, /me/predictions에서 로그인과 닉네임을 확인한다. 서버는 클라우드 Supabase로 인증하고 최초 제출 때 검증된 UUID와 닉네임만 로컬 Supabase의 참조 행으로 저장한다. 로그인 자격 증명을 복사하지 않는다. 답안과 점수는 로컬 전용이다.
+- app/api/rounds, app/api/items, lib/official에 조회와 제출 처리를 구현했다. 계정 및 문항별 잠금, 요청 ID, 수정 버전, DB 접수 시각을 사용한다. 퀴즈와 원장 기록은 원자적으로 저장한다. 연습에서 공식 문항을 숨기고, 동일 세션에서 이미 본 결과는 득점을 막는다.
+- 로컬 db push 이후 4단계 수집에 더해 아래 자료로 2026-12-27 기준 회차를 열었다. 회차 생성은 한국 시간 현재 주를 사용한다. 다음 주에는 새 자료를 먼저 수집한다.
+
+```powershell
+npm.cmd run sync:local -- products-food-coffee food-coffee-best-decaf-coffee 2026-12-27
+npm.cmd run sync:local -- content-gaming-pc gaming-pc-best-general-5 2026-12-27
+npm.cmd run sync:local -- products-electronics-phones electronics-phones-best-general-3 2026-12-27
+npm.cmd run sync:local -- content-gaming-pc gaming-pc-best-general-2 2026-12-13
+npm.cmd run sync:local -- products-electronics-phones electronics-phones-best-general-2 2026-12-13
+npm.cmd run rounds:local
+npm.cmd run test:official
+```
+
+- 기준 주 퀴즈 3개와 2027-01-03 대상 예측 3개를 생성했다. 재실행 시 동결 회차를 유지한다. 같은 후보로 최근 4주 중 3회 이상 관측되고 단독 선두가 바뀐 항목을 예측에 사용했다. 현지 1월 3일 00시 마감이다.
+- lint, typecheck, build, 단위 22건, Playwright 16건, SQL 권한 검사와 공식전 트랜잭션 검증 통과. 게스트는 실제 API를 검증했다. 로그인 후 브라우저 검사는 요청을 테스트 계정의 로컬 트랜잭션에 연결하고 롤백했다. 실제 Google 계정으로 공식 답안을 제출하지 않았다.
+- 다음 단계는 주간 자동 수집과 예측 정산 및 공동 순위다. 현재 예측은 즉시 지급되지 않는다. 운영용 데이터 경로와 마이그레이션, 실계정 제출, 장기 세션 및 배포는 별도 검증한다.

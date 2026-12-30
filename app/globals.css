@@ -604,3 +604,114 @@ blockquote {
   padding: 12px;
   word-break: normal;
 }
+
+.league,
+.deadline,
+.roundLine,
+.steps,
+.receipt b,
+.deadline b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.league,
+.deadline,
+.roundLine {
+  justify-content: space-between;
+}
+.league {
+  margin-top: 18px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+  padding: 20px 26px;
+}
+.league p {
+  font-size: 14px;
+  color: #dedaf9;
+}
+.league svg {
+  color: var(--lime);
+}
+.match h2 {
+  margin: 14px 0 8px;
+  font-size: 22px;
+}
+.deadline,
+.receipt {
+  border-radius: 15px;
+  padding: 16px;
+  background: #eae6ff;
+  color: #402398;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.receipt {
+  line-height: 1.75;
+}
+.roundLine {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.steps {
+  margin: 12px 0 22px;
+  flex-wrap: wrap;
+}
+.steps button {
+  border-radius: 10px;
+  min-width: 44px;
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.steps [aria-current] {
+  background: var(--purple);
+  color: white;
+}
+.match .pick:has(:disabled) {
+  opacity: 1;
+}
+.match .pick:has(:disabled:checked) {
+  border-color: var(--purple);
+}
+.match .trend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 6px;
+  gap: 3px;
+  font-size: 14px;
+}
+.trend small {
+  font-size: 12px;
+}
+.match .action:disabled {
+  background: #e0dfec;
+  color: #5e5970;
+  cursor: default;
+}
+.match .box p {
+  margin: 8px 0;
+}
+.match .kicker a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 420px) {
+  nav {
+    gap: 9px;
+  }
+  .match .pick {
+    padding: 12px;
+    gap: 8px;
+  }
+  .match .pick strong {
+    width: 26px;
+  }
+  .league {
+    padding: 16px;
+  }
+  .league p {
+    font-size: 13px;
+  }
+}
