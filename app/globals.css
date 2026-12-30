@@ -552,3 +552,55 @@ blockquote {
     transition: none !important;
   }
 }
+
+.evidence {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 16px;
+}
+.evidence > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  font-size: 17px;
+}
+.evidence > summary::-webkit-details-marker {
+  display: none;
+}
+.evidence > summary span {
+  width: 10px;
+  height: 10px;
+  border: solid var(--purple);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 6px 4px;
+}
+.evidence[open] > summary span {
+  transform: rotate(225deg);
+  margin: 4px 6px 0;
+}
+.evidence > .hint,
+.evidence details {
+  margin: 0 18px 12px;
+}
+.evidence details {
+  padding: 0 0 8px;
+}
+.evidence details summary {
+  padding: 10px 0;
+}
+.evidence details[open] {
+  padding-bottom: 16px;
+}
+.evidence details:last-child {
+  border: 0;
+  margin-bottom: 0;
+}
+.evidence blockquote {
+  background: #f6f6fb;
+  font-size: 15px;
+  padding: 12px;
+  word-break: normal;
+}

@@ -49,7 +49,7 @@ export default async function Replay({
                 <b>{topics[key]}</b>
                 <small>
                   {items.filter((i) => i.base.category === key).length}문제 ·{" "}
-                  {dateLabel(week)} 기준
+                  기준: {dateLabel(week)}
                 </small>
               </span>
               <ArrowRight />

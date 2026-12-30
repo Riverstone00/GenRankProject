@@ -71,7 +71,7 @@ export default async function Home() {
         <div className="intro">
           <div className="eyebrow">
             <Sparkles size={16} />
-            {week ? dateLabel(week) + " 측정 주" : "측정 자료 준비 중"}
+            {week ? "기준: " + dateLabel(week) : "측정 자료 준비 중"}
           </div>
           <h1>
             AI는 뭘 가장 많이

@@ -25,7 +25,7 @@ export default async function Quiz({
       </div>
       <progress value={index + 1} max={total} />
       <p>
-        {dateLabel(base.week)} {replay ? "기준" : "측정 주"} · 연습 0점
+        기준: {dateLabel(base.week)} · 연습 0점
       </p>
       <h1>{base.prompt}</h1>
       <form action={answer.bind(null, play, index)}>
@@ -33,7 +33,7 @@ export default async function Quiz({
           <legend>
             {replay
               ? dateLabel(item.week) +
-                " 측정 주에는 보기 중 어느 대상을 가장 많은 AI 서비스가 언급할까요?"
+                "에 시작하는 주에는 보기 중 어느 대상을 가장 많은 AI 서비스가 언급할까요?"
               : "이 질문에 대한 AI 답변에서 보기 중 가장 많은 서비스가 언급한 대상은?"}
           </legend>
           {replay && (

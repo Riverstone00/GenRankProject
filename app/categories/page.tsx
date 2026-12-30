@@ -23,7 +23,7 @@ export default async function Categories({
       <div className="kicker">이번 주 퀴즈 · 연습</div>
       <h1>관심 분야를 골라 주세요</h1>
       <p>
-        {week && dateLabel(week) + " 측정 주 · "}여러 분야를 선택할 수 있어요.
+        {week && "기준: " + dateLabel(week) + " · "}여러 분야를 선택할 수 있어요.
         공식 점수에는 반영되지 않아요.
       </p>
       {(await searchParams).empty && (

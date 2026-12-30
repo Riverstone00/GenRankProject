@@ -1,3 +1,4 @@
+import { excerpt } from "@/lib/genrank/excerpt";
 import Link from "next/link";
 import { dateLabel, evaluate, loadPlay } from "@/lib/practice";
 import { tally } from "@/lib/genrank/m1";
@@ -42,7 +43,7 @@ export default async function Result({
   return (
     <main className="sheet">
       <div className="kicker">
-        {dateLabel(target.week)} 측정 주 · 게임 집계<span>연습 0점</span>
+        기준: {dateLabel(target.week)} · 게임 집계<span>연습 0점</span>
       </div>
       <h1 className="verdict">
         {hit ? <CircleCheck /> : <CircleX />}
@@ -94,47 +95,48 @@ export default async function Result({
           GenRank 질문 원문 ↗
         </a>
       </div>
-      <h2>AI별 추천 순서와 답변</h2>
-      <p className="hint">
-        보기 안의 대상만 표시하며 숫자는 원문 추천 순서입니다.
-      </p>
-      {services.map((s) => {
-        const ranked = s.entities
-          .filter((e) => item.candidates.some((o) => o.id === e.id))
-          .sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
-        const pos = ranked
-          .map((e) => s.text.indexOf(e.name))
-          .find((n) => n >= 0);
-        return (
-          <details key={s.id}>
-            <summary>{s.name}</summary>
-            <p>
-              {ranked
-                .map(
-                  (e) => (e.rank ? e.rank + "위" : "순서 미상") + " " + e.name,
-                )
-                .join(" · ") || "보기 중 언급 없음"}
-            </p>
-            <blockquote>
-              {pos === undefined
-                ? "해당 답변에서 별도 이유를 확인하지 못했습니다"
-                : (pos > 30 ? "…" : "") +
-                  s.text
-                    .slice(Math.max(0, pos - 30), pos + 130)
-                    .replaceAll("**", "") +
-                  (pos + 130 < s.text.length ? "…" : "")}
-            </blockquote>
-            <a
-              className="source"
-              href={link + "?week=" + target.week}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {s.name} 답변 출처 ↗
-            </a>
-          </details>
-        );
-      })}
+      <details className="evidence">
+        <summary>
+          AI별 추천 순서와 답변
+          <span aria-hidden="true" />
+        </summary>
+        <p className="hint">
+          보기 안의 대상만 표시하며 숫자는 원문 추천 순서입니다.
+        </p>
+        {services.map((s) => {
+          const ranked = s.entities
+            .filter((e) => item.candidates.some((o) => o.id === e.id))
+            .sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity));
+
+          return (
+            <details key={s.id}>
+              <summary>{s.name}</summary>
+              <p>
+                {ranked
+                  .map(
+                    (e) =>
+                      (e.rank ? e.rank + "위" : "순서 미상") + " " + e.name,
+                  )
+                  .join(" · ") || "보기 중 언급 없음"}
+              </p>
+              <blockquote>
+                {excerpt(
+                  s.text,
+                  ranked.map((e) => e.name),
+                )}
+              </blockquote>
+              <a
+                className="source"
+                href={link + "?week=" + target.week}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {s.name} 답변 출처 ↗
+              </a>
+            </details>
+          );
+        })}
+      </details>
       <Link
         className="action wide"
         href={
