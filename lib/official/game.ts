@@ -70,7 +70,7 @@ async function rows(
  from public.items i join public.rounds r on r.id=i.round_id join public.snapshots s on s.id=i.base_snapshot
  left join public.snapshots rs on rs.id=i.result_snapshot left join public.plays p on p.item_id=i.id and p.user_id=${user}
  where r.mode=${mode} and r.opens_at<=statement_timestamp() and r.status<>'scheduled'
- ${id ? sql`and i.id=${id}` : history ? sql`and p.choice is not null` : sql`and r.target_week=(select max(target_week) from public.rounds where mode=${mode} and opens_at<=now() and status<>'scheduled')`}
+ ${id ? sql`and i.id=${id}` : history ? sql`and p.choice is not null` : sql`and r.base_week <= (now() at time zone 'Asia/Seoul')::date and r.base_week+7 > (now() at time zone 'Asia/Seoul')::date`}
  order by r.target_week desc,i.slug`;
 }
 

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, History, CalendarClock, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import { WeeklyPanel } from "./weekly-panel";
 import { Account } from "./account";
-import { catalog, dateLabel } from "@/lib/practice";
+import { practiceWeek, dateLabel } from "@/lib/practice";
 export const dynamic = "force-dynamic";
 function Art() {
   return (
@@ -12,14 +13,14 @@ function Art() {
         rx="158"
         ry="75"
         transform="rotate(-28 171 168)"
-        stroke="#b4a3ff"
+        stroke="#9178ee"
         strokeWidth="2"
         strokeDasharray="5 7"
       />
       <g stroke="#22184e" strokeWidth="5" strokeLinejoin="round">
         <g transform="rotate(-14 164 155)">
           <rect x="70" y="50" width="176" height="221" rx="26" fill="#241857" />
-          <rect x="64" y="41" width="176" height="221" rx="26" fill="#b3a1ff" />
+          <rect x="64" y="41" width="176" height="221" rx="26" fill="#9c82ff" />
         </g>
         <g transform="rotate(10 176 152)">
           <rect x="98" y="44" width="176" height="224" rx="26" fill="#25184d" />
@@ -63,59 +64,36 @@ function Art() {
   );
 }
 export default async function Home() {
-  const rows = await catalog();
-  const week = rows[0]?.responses.week;
+  const week = await practiceWeek();
   return (
     <main className="home">
       <section className="hero">
         <div className="intro">
           <div className="eyebrow">
-            <Sparkles size={16} />
+            <CalendarDays size={16} />
             {week ? "기준: " + dateLabel(week) : "측정 자료 준비 중"}
           </div>
           <h1>
-            AI는 뭘 가장 많이
+            AI의 추천,
             <br />
-            추천했을까?
+            <span>맞혀볼래요?</span>
           </h1>
           <p>
-            관심 분야를 고르고 AI 서비스들이 가장 자주 언급한 답을 맞혀 보세요.
+            AI들이 가장 많이 언급한 답을 고르고 다음 주 1위까지 예측해 보세요.
           </p>
-          <Link className="action lime" href="/categories">
-            연습 퀴즈 시작하기 <ArrowRight />
+          <Link className="action" href={week ? "/categories" : "/replay"}>
+            {week ? "연습 퀴즈 시작하기" : "지난 회차로 연습하기"}{" "}
+            <ArrowRight />
           </Link>
-          <small>로그인 없이 연습 · 공식 점수 미반영</small>
+          <small>로그인 없이 연습할 수 있어요</small>
         </div>
         <Art />
       </section>
-      <Link className="league" href="/official">
-        <div>
-          <h2>이번 주 공식 퀴즈</h2>
-          <p>모두 같은 문제에 도전해요. 정답당 10점!</p>
-        </div>
-        <ArrowRight />
-      </Link>
-      <div className="pair">
-        <Link className="mode" href="/replay">
-          <History />
-          <div>
-            <h2>과거 회차 체험</h2>
-            <p>지난 기록을 보고 다음 주 결과를 맞혀요.</p>
-          </div>
-          <ArrowRight size={20} />
-        </Link>
-        <Link className="mode later" href="/predict">
-          <CalendarClock />
-          <div>
-            <h2>
-              다음 주 예측 <small>공식전</small>
-            </h2>
-            <p>지난 4주를 보고 다음 주 1위를 예측해요.</p>
-          </div>
-          <ArrowRight size={20} />
-        </Link>
-      </div>
-      {process.env.GOOGLE_AUTH_ENABLED === "true" && <Account />}
+      {process.env.GOOGLE_AUTH_ENABLED === "true" ? (
+        <Account home />
+      ) : (
+        <WeeklyPanel signedIn={false} />
+      )}
     </main>
   );
 }

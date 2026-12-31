@@ -74,6 +74,12 @@ export function Match({
   const [option, setOption] = useState("");
   const [busy, setBusy] = useState(false);
   const current = items[index];
+  const trendMax = Math.max(
+    1,
+    current?.serviceCount ?? 0,
+    ...(current?.options.flatMap((o) => o.trend?.map((v) => v ?? 0) ?? []) ??
+      []),
+  );
   const closed = (item: GameItem) =>
     !item.open || Date.parse(item.closes) <= clock;
   const prompt = history
@@ -144,18 +150,20 @@ export function Match({
     setBusy(true);
     setError("");
     try {
-      const r = await fetch(
-        "/api/items/" + current.id + (predict ? "/prediction" : "/answer"),
-        {
-          method: predict ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            optionId: option,
-            requestId: crypto.randomUUID(),
-            revision: current.revision,
-          }),
-        },
-      );
+      const endpoint = "/api/items/" + current.id;
+      let r = await fetch(endpoint + (predict ? "/prediction" : "/answer"), {
+        method: predict ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          optionId: option,
+          requestId: crypto.randomUUID(),
+          revision: current.revision,
+        }),
+      }).catch(() => null);
+      // A dropped response may still have committed. Read the item before allowing another write.
+      const recovering = !r || r.status >= 500;
+      if (!r || r.status >= 500)
+        r = await fetch(endpoint + "?mode=" + mode, { cache: "no-store" });
       if (r.status === 401) {
         setState("guest");
         return;
@@ -169,6 +177,14 @@ export function Match({
         setError(data.error);
         return;
       }
+      if (recovering && !data.choice) {
+        setError(
+          "제출 기록이 없어요. 선택한 답을 확인하고 다시 제출해 주세요.",
+        );
+        return;
+      }
+      if (recovering && data.choice !== option)
+        setError("저장된 답이 달라 서버에 기록된 선택을 표시했어요.");
       focusAfter.current = "receipt";
       setItems((old) => old.map((i) => (i.id === data.id ? data : i)));
       setOption(data.choice);
@@ -236,7 +252,12 @@ export function Match({
         <p className="box">
           {history
             ? "아직 제출한 예측이 없어요."
-            : "지금은 참여할 수 있는 회차가 없어요."}
+            : "이번 주 문제를 준비하고 있어요. 잠시 후 다시 확인해 주세요."}
+          {!history && (
+            <Link className="sub" href="/replay">
+              과거 회차 체험하기
+            </Link>
+          )}
         </p>
       )}
       {state === "ready" &&
@@ -326,11 +347,13 @@ export function Match({
           <h2 ref={question} tabIndex={-1}>
             {current.prompt}
           </h2>
-          <p>
-            {predict
-              ? "다음 주에 가장 많은 AI 서비스가 언급할 대상을 고르세요. 공동 1위도 적중으로 인정해요."
-              : "보기 중 가장 많은 AI 서비스가 언급한 대상은 무엇인가요? 제출 후에는 변경할 수 없어요."}
-          </p>
+          {!current.choice && (
+            <p>
+              {predict
+                ? "다음 주에 가장 많은 AI 서비스가 언급할 대상을 고르세요. 공동 1위도 적중으로 인정해요."
+                : "보기 중 가장 많은 AI 서비스가 언급한 대상은 무엇인가요? 제출 후에는 변경할 수 없어요."}
+            </p>
+          )}
           {predict && (
             <p className="hint">
               최근 4주 언급 수 · 게임 집계 · ‘–’는 자료 없음
@@ -357,6 +380,9 @@ export function Match({
                 <strong>{String.fromCharCode(65 + n)}</strong>
                 <span>
                   <b>{o.name}</b>
+                  {predict && current.choice === o.id && (
+                    <span className="saved-label">저장됨</span>
+                  )}
                   {o.trend && (
                     <span className="trend">
                       {o.trend.map((v, j) => (
@@ -364,7 +390,22 @@ export function Match({
                           <small>
                             {current.weeks[j].slice(5).replace("-", "/")}
                           </small>
-                          {v === null ? "–" : v + "곳"}
+                          <span className="trend-value">
+                            {v === null ? (
+                              <span aria-label="자료 없음">–</span>
+                            ) : (
+                              <>
+                                <span className="trend-meter" aria-hidden>
+                                  <span
+                                    style={{
+                                      height: (v / trendMax) * 100 + "%",
+                                    }}
+                                  />
+                                </span>
+                                {v}곳
+                              </>
+                            )}
+                          </span>
                         </span>
                       ))}
                     </span>
@@ -427,10 +468,11 @@ export function Match({
                 </small>
               ) : (
                 <p>
-                  게임 집계 1위는 {current.options.find((o) => o.correct)?.name}
-                  입니다. {current.serviceCount}개 서비스 중{" "}
+                  게임 집계 1위 · {current.options.find((o) => o.correct)?.name}
+                  <br />
+                  AI 서비스 {current.serviceCount}곳 중{" "}
                   {current.options.find((o) => o.correct)?.count}곳이
-                  언급했습니다.
+                  언급했어요.
                 </p>
               )}
             </div>
@@ -439,6 +481,11 @@ export function Match({
             <Evidence rows={current.evidence} source={current.source} />
           )}
           {error && <p role="alert">{error}</p>}
+          {predict && current.choice && ready && current.choice !== option && (
+            <p className="hint" role="status">
+              아직 변경 사항을 저장하지 않았어요.
+            </p>
+          )}
           {ready && (
             <button
               className="action wide"
@@ -463,9 +510,18 @@ export function Match({
               다음 문제 <ArrowRight />
             </button>
           )}
+          {done === items.length && !predict && (
+            <div className="round-finish">
+              <h3>이번 주 퀴즈를 모두 풀었어요</h3>
+              <div>
+                <Link href="/leaderboard">내 순위 확인</Link>
+                <Link href="/me/similarity">나와 닮은 AI</Link>
+              </div>
+            </div>
+          )}
           {done === items.length && (
             <Link
-              className="sub"
+              className={predict ? "sub" : "action wide"}
               href={predict ? "/me/predictions" : "/predict"}
             >
               {predict ? "내 예측 내역 보기" : "다음 주 예측하기"}

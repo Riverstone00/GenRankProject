@@ -4,7 +4,13 @@ import type { Snapshot } from "../genrank/m1";
 import { forecastPool, quizPool, openRounds } from "./open";
 import { settleRound } from "./settle";
 
+const practiceOnly = [
+  "music-streaming-apps-ko",
+  "entertainment-musicstreaming-best-general-3",
+];
 const categories: Record<string, string> = {
+  "music-streaming": "software-entertainment-musicstreaming",
+  "entertainment-musicstreaming": "software-entertainment-musicstreaming",
   "food-coffee": "products-food-coffee",
   "coffee-brands": "products-food-coffee",
   "gaming-pc": "content-gaming-pc",
@@ -15,7 +21,7 @@ export async function prepare(tx: TransactionSql) {
     await tx`select (today-extract(dow from today)::int)::text week from (select (now() at time zone 'Asia/Seoul')::date today)d`;
   await tx`update public.rounds set status=case when mode='quiz' then 'settled' else 'closed' end
  where status='open' and closes_at<=statement_timestamp() and mode in ('quiz','prediction')`;
-  for (const slug of [...quizPool, ...forecastPool]) {
+  for (const slug of [...quizPool, ...forecastPool, ...practiceOnly]) {
     const category = categories[slug.split("-").slice(0, 2).join("-")];
     await tx`insert into public.weekly_jobs(week_start,slug,category)
  values(${clock.week},${slug},${category}) on conflict do nothing`;
@@ -38,7 +44,7 @@ export async function claim(db: Sql | TransactionSql) {
   const [job] = await db<Job[]>`with next as (
  select j.week_start,j.slug from public.weekly_jobs j where j.state in ('waiting','collecting')
  and j.retry_at<=statement_timestamp() and j.week_start>=(now() at time zone 'Asia/Seoul')::date-6
- order by j.attempts,j.week_start,j.slug for update skip locked limit 1)
+ order by j.attempts,j.week_start,j.slug in ${db(practiceOnly)},j.slug for update skip locked limit 1)
  update public.weekly_jobs j set state='collecting',attempts=attempts+1,lease=gen_random_uuid(),retry_at=now()+interval '5 minutes'
  from next n where j.slug=n.slug and j.week_start=n.week_start returning j.week_start::text week,j.slug,j.category,j.lease`;
   return job;
@@ -66,6 +72,13 @@ export async function persist(tx: TransactionSql, job: Job, s: Snapshot) {
  retry_at=now()+interval '30 minutes' where lease=${job.lease}`;
 }
 
+export async function jobSummary(db: Sql | TransactionSql, week: string) {
+  const [report] =
+    await db`select count(*) filter(where state not in ('ready','retired'))::int waiting,
+ count(*) filter(where state not in ('ready','retired') and slug not in ${db(practiceOnly)})::int blocking,
+ count(*) filter(where issue='auth')::int auth from public.weekly_jobs where week_start=${week}`;
+  return report;
+}
 export async function weekly(db: Sql, limit = 2) {
   const week = await db.begin(prepare);
   const api = genrank(process.env.GENRANK_API_KEY ?? "");
@@ -94,14 +107,12 @@ export async function weekly(db: Sql, limit = 2) {
   const rounds =
     await db`select id from public.rounds where mode='prediction' and status in ('closed','pending') and closes_at<=now() order by target_week`;
   for (const r of rounds) await db.begin((tx) => settleRound(tx, r.id));
-  const [report] =
-    await db`select count(*) filter(where state not in ('ready','retired'))::int waiting,
- count(*) filter(where issue='auth')::int auth from public.weekly_jobs where week_start=${week}`;
+  const report = await jobSummary(db, week);
   const [block] =
     await db`select 1 from public.rounds where target_week=${week} and mode='prediction' and status in ('pending','closed')`;
   const [due] =
     await db`select now() >= (${week}::date::timestamp at time zone 'Asia/Seoul')+interval '48 hours' as expired`;
-  if (!block && (report.waiting === 0 || due.expired)) {
+  if (!block && (report.blocking === 0 || due.expired)) {
     await db.begin(openRounds);
   }
   return {

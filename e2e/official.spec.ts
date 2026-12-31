@@ -47,6 +47,11 @@ test("공식 퀴즈와 예측 저장, 수정, 새로고침, 내역 및 세션 �
         );
         await route.fulfill({ json: { items, now: Date.now() } });
       });
+      await page.route("**/api/items/*?mode=quiz", async (route) => {
+        const id = new URL(route.request().url()).pathname.split("/").at(-1)!;
+        const [item] = await list(tx, player.id, null, "quiz", id);
+        await route.fulfill({ json: item });
+      });
       await page.route("**/api/items/*/*", async (route) => {
         if (expired) return route.fulfill({ status: 401, json: {} });
         const r = route.request();
@@ -59,6 +64,7 @@ test("공식 퀴즈와 예측 저장, 수정, 새로고침, 내역 및 세션 �
           path.at(-2)!,
           r.postDataJSON(),
         );
+        if (r.method() === "POST") return route.abort("failed");
         await route.fulfill({ json: item });
       });
       await page.goto("/official");
@@ -81,8 +87,20 @@ test("공식 퀴즈와 예측 저장, 수정, 새로고침, 내역 및 세션 �
       await page.getByText("예측 제출하기").click();
       await expect(page.locator(".receipt")).toContainText("접수 완료");
       await page.locator("label").nth(1).click();
+      await expect(
+        page.getByText("아직 변경 사항을 저장하지 않았어요."),
+      ).toBeVisible();
+      await expect(
+        page.locator("label").first().locator(".saved-label"),
+      ).toBeVisible();
       await page.getByText("예측 수정 저장").click();
       await expect(page.getByText("예측 수정 저장")).toBeDisabled();
+      await expect(
+        page.locator("label").nth(1).locator(".saved-label"),
+      ).toBeVisible();
+      await expect(
+        page.getByText("아직 변경 사항을 저장하지 않았어요."),
+      ).toHaveCount(0);
       await expect(page.locator(".receipt")).toContainText(
         await page.locator("label b").nth(1).innerText(),
       );

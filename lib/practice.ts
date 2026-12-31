@@ -1,4 +1,5 @@
 import "server-only";
+import { practiceCatalog, currentPracticeWeek } from "./practice-catalog";
 import { createClient } from "./supabase/server";
 
 async function practiceUser(readOnly = false) {
@@ -41,16 +42,21 @@ type Task = {
 type Run = { id: string; mode: Mode; tasks: Task[]; choices: string[] };
 const after = (s: string, n: number) =>
   new Date(Date.parse(s) + n * 86400000).toISOString().slice(0, 10);
-export async function catalog() {
+export async function practiceWeek() {
+  if (process.env.VERCEL_ENV === "preview") return;
+  try {
+    return await currentPracticeWeek(gameDatabase(), Object.keys(topics));
+  } catch {
+    return undefined;
+  }
+}
+export async function catalog(
+  scope: "current" | "withPrior" | "all" = "current",
+) {
   if (process.env.VERCEL_ENV === "preview") return [];
   try {
     const db = gameDatabase();
-    const rows = await db<
-      Row[]
-    >`select distinct on(s.week_start,s.slug) s.id,s.responses from public.snapshots s join public.questions q using(slug) where q.active and not exists (
- select from public.items i join public.rounds r on r.id=i.round_id where i.slug=s.slug and r.target_week=s.week_start
- and r.mode in ('quiz','prediction') and r.status in ('scheduled','open','closed','pending')
-) and s.status='valid' and s.responses ? 'services' order by s.week_start desc,s.slug,s.revision desc`;
+    const rows = await practiceCatalog(db, scope);
     return rows.filter((r) => Object.hasOwn(topics, r.responses.category));
   } catch {
     return [];
@@ -97,8 +103,8 @@ async function owner(create = false) {
   return key;
 }
 export async function begin(mode: Mode, week: string, categories: string[]) {
-  const rows = await catalog();
-  if (mode === "quiz" && week !== rows[0]?.responses.week) return null;
+  if (mode === "quiz" && week !== (await practiceWeek())) return null;
+  const rows = await catalog(mode === "quiz" ? "withPrior" : "all");
   const tasks = available(rows, mode, week)
     .filter((r) => categories.includes(r.base.category))
     .map((r) => ({

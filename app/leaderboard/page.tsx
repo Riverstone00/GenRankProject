@@ -152,8 +152,13 @@ export default function Leaderboard() {
           </p>
         </>
       )}
-      <Link className="action wide" href="/official">
-        공식 퀴즈 참여하기
+      {me && (
+        <Link className="action wide" href="/predict">
+          다음 주 예측하기
+        </Link>
+      )}
+      <Link className={me ? "sub" : "action wide"} href="/official">
+        {me ? "이번 주 공식 퀴즈 보기" : "공식 퀴즈 참여하기"}
       </Link>
     </main>
   );

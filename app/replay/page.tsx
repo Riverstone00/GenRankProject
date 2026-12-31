@@ -15,7 +15,7 @@ export default async function Replay({
   searchParams: Promise<{ week?: string; empty?: string }>;
 }) {
   const query = await searchParams,
-    rows = await catalog();
+    rows = await catalog("all");
   const weeks = [...new Set(rows.map((r) => r.responses.week))].filter(
     (w) => available(rows, "prediction", w).length,
   );

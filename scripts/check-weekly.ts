@@ -3,7 +3,9 @@ import { randomUUID } from "node:crypto";
 import { localDatabase } from "../lib/official/database";
 import { settleRound } from "../lib/weekly/settle";
 import { board } from "../lib/weekly/ranking";
-import { claim, persist } from "../lib/weekly/worker";
+import { practiceCatalog, currentPracticeWeek } from "../lib/practice-catalog";
+import { quizPool } from "../lib/weekly/open";
+import { claim, persist, prepare, jobSummary } from "../lib/weekly/worker";
 import { list } from "../lib/official/game";
 import { grade, makeItem } from "../lib/genrank/m1";
 
@@ -43,7 +45,10 @@ async function test() {
           return a.id;
         };
         const prior = await snapshot(base.responses);
-        const final = n === 3 && week.endsWith("13") ? null : await snapshot(target.responses);
+        const final =
+          n === 3 && week.endsWith("13")
+            ? null
+            : await snapshot(target.responses);
         const [item] =
           await tx`insert into public.items(round_id,slug,candidates,services,base_snapshot,result_snapshot,answers,points)
  values(${forecast ? r.id : quiz.id},${slug},${choices},${prediction.models},${forecast ? prior : final},${forecast ? null : final},${forecast ? [] : [winner]},${forecast ? 20 : 10}) returning id`;
@@ -127,6 +132,42 @@ async function test() {
       (await tx`select state from public.weekly_jobs where slug=${slug}`)[0]
         .state,
       "ready",
+    );
+    // Simulate the gap between collecting snapshots and publishing the new quiz.
+    const current = await prepare(tx);
+    await tx`update public.rounds set status='settled' where mode='quiz' and base_week=${current}`;
+    const catalog = await practiceCatalog(tx);
+    assert(
+      !catalog.some(
+        (row) =>
+          row.responses.week === current &&
+          quizPool.includes(row.responses.slug),
+      ),
+    );
+    assert(
+      catalog.some(
+        (row) =>
+          row.responses.week < current && quizPool.includes(row.responses.slug),
+      ),
+    );
+    const currentOnly = await practiceCatalog(tx, "current");
+    assert(currentOnly.every((row) => row.responses.week === current));
+    assert.equal(
+      await currentPracticeWeek(tx, ["software-entertainment-musicstreaming"]),
+      currentOnly.find(
+        (row) =>
+          row.responses.category === "software-entertainment-musicstreaming",
+      )?.responses.week,
+    );
+    const music =
+      await tx`update public.weekly_jobs set state='waiting' where week_start=${current} and category='software-entertainment-musicstreaming' returning slug`;
+    assert.equal(music.length, 2);
+    const summary = await jobSummary(tx, current);
+    assert.equal(summary.waiting - summary.blocking, 2);
+    await tx`update public.weekly_jobs set state='waiting' where week_start=${current} and slug=${quizPool[0]}`;
+    assert((await jobSummary(tx, current)).blocking > 0);
+    console.log(
+      "Publication gap protected; optional music jobs do not block official rounds.",
     );
     throw stop;
   });

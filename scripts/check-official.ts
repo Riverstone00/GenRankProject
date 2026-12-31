@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { localDatabase } from "../lib/official/database";
 import { list, submit, GameError } from "../lib/official/game";
+import { weekProgress } from "../lib/official/week";
 const db = localDatabase();
 const player = {
   id: randomUUID(),
@@ -68,6 +69,19 @@ async function check() {
       await sql`select count(*)::int n,sum(delta)::int score from public.ledger where user_id=${player.id}`;
     assert.equal(ledger.n, 1);
     assert.equal(ledger.score, 10);
+    const progress = await weekProgress(sql, player.id);
+    assert.deepEqual(
+      progress.map((r) => [r.mode, r.submitted, r.score]),
+      [
+        ["prediction", 1, 0],
+        ["quiz", 1, 10],
+      ],
+    );
+    assert(
+      (await weekProgress(sql, randomUUID())).every(
+        (r) => r.submitted === 0 && r.score === 0,
+      ),
+    );
     const [times] =
       await sql`select public.accepting_plays(status,opens_at,closes_at,closes_at-interval '1 second') as before,
  public.accepting_plays(status,opens_at,closes_at,closes_at) as deadline,
