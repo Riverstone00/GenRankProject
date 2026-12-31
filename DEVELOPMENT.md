@@ -124,3 +124,9 @@ npm.cmd run test:official
 
 - 2027-01-01 한국 시간 기준 운영 작업 6건 모두 준비 완료, 마감 회차 없음 확인 후 인증된 운영 API를 2회 호출했다. 두 요청 모두 200이고 fetched, waiting, authIssues, roundsChecked는 전부 0이었다. 회차 2개, 문항 6개, 원장 0건, 스냅샷 22건이 유지됐다. 실제 중복 지급 검증은 로컬 테스트에서 수행했다.
 - 추가 청구 없는 범위만 허용된다. Vercel Hobby 확인. 운영 로그인 복귀 성공이 확인되지 않았고 Supabase의 현행 결제 상태와 향후 외부 API 초과 과금 차단도 직접 확인하지 못해 Cron은 비활성 상태다. 자동 개설과 정산은 예약 활성화 전까지 실행되지 않는다.
+
+### 2027-01-01 운영 자동화 활성화
+
+- 사용자 확인과 운영 Auth의 최근 Google 로그인 기록을 대조했다. Supabase 대시보드 Free, Vercel CLI Hobby를 확인했다. GenRank는 한도 소진 시 429로 거절한다. 유료 서비스나 추가 결제 옵션은 신청하지 않았다.
+- 운영 Vault에 weekly_url, weekly_secret을 등록하고 genrank-weekly를 30분 간격으로 활성화했다. 새 주차, 재시도, 마감 정산 또는 회차 개설이 필요한 경우에만 Vercel로 요청한다. 예약 등록과 Vault 일치, 운영 요청 조건 0건을 확인했다. 로컬 롤백 검사에서 재시도 조건은 1건이었다.
+- 첫 예약 이력과 1월 3일 이후 실제 결과 수집·정산 성공은 아직 확인 전이다. cron.job_run_details와 net._http_response, public.weekly_jobs를 함께 확인한다. 유료 전환 전에는 예약 실행과 비용 조건을 재검토한다.
