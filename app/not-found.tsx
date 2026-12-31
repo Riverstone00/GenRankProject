@@ -2,10 +2,10 @@ import Link from "next/link";
 export default function Missing() {
   return (
     <main className="sheet">
-      <h1>문제를 열 수 없어요</h1>
-      <p>연습 세션이 만료됐거나 잘못된 주소입니다.</p>
+      <h1>페이지를 찾을 수 없어요</h1>
+      <p>주소가 잘못됐거나 기록이 만료됐을 수 있어요.</p>
       <Link className="action wide" href="/categories">
-        새로 시작하기
+        퀴즈 시작하기
       </Link>
     </main>
   );

@@ -9,6 +9,7 @@ async function practiceUser(readOnly = false) {
 
 export async function completedReplay(ids: string[]) {
   if (!ids.length) return new Map<string, string>();
+  const db = gameDatabase();
   const user = await practiceUser(true);
   if (!user) return new Map<string, string>();
   const rows = await db<
@@ -16,7 +17,7 @@ export async function completedReplay(ids: string[]) {
   >`select base_id,target_id from public.replay_completed where user_id=${user} and base_id in ${db(ids)}`;
   return new Map(rows.map((row) => [row.base_id, row.target_id]));
 }
-import postgres from "postgres";
+import { gameDatabase } from "./official/database";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { grade, makeItem, present, type Snapshot } from "./genrank/m1";
@@ -28,16 +29,7 @@ export const topics: Record<string, string> = {
   "software-entertainment-musicstreaming": "음악 스트리밍",
 };
 export const dateLabel = (week: string) => week.replaceAll("-", ".");
-const db = postgres({
-  host: "127.0.0.1",
-  port: 54322,
-  database: "postgres",
-  user: "postgres",
-  password: process.env.PRACTICE_DB_PASSWORD,
-  max: 3,
-  idle_timeout: 10,
-  connect_timeout: 3,
-});
+
 type Row = { id: string; responses: Snapshot };
 type Mode = "quiz" | "prediction";
 type Task = {
@@ -50,8 +42,9 @@ type Run = { id: string; mode: Mode; tasks: Task[]; choices: string[] };
 const after = (s: string, n: number) =>
   new Date(Date.parse(s) + n * 86400000).toISOString().slice(0, 10);
 export async function catalog() {
-  if (!process.env.PRACTICE_DB_PASSWORD || process.env.VERCEL) return [];
+  if (process.env.VERCEL_ENV === "preview") return [];
   try {
+    const db = gameDatabase();
     const rows = await db<
       Row[]
     >`select distinct on(s.week_start,s.slug) s.id,s.responses from public.snapshots s join public.questions q using(slug) where q.active and not exists (
@@ -115,6 +108,7 @@ export async function begin(mode: Mode, week: string, categories: string[]) {
       order: present(r.item).options.map((o) => o.id),
     }));
   if (!tasks.length) return null;
+  const db = gameDatabase();
   const session = await owner(true);
   await db`delete from public.practice_runs where expires_at<now()`;
   const user = await practiceUser();
@@ -124,13 +118,13 @@ export async function begin(mode: Mode, week: string, categories: string[]) {
 }
 export async function loadPlay(id: string, index: number) {
   if (
-    process.env.VERCEL ||
-    !process.env.PRACTICE_DB_PASSWORD ||
+    process.env.VERCEL_ENV === "preview" ||
     !uuid.test(id) ||
     !Number.isInteger(index) ||
     index < 0
   )
     notFound();
+  const db = gameDatabase();
   const session = await owner();
   const [run] = await db<
     Run[]
@@ -162,6 +156,7 @@ export async function loadPlay(id: string, index: number) {
   };
 }
 export async function record(id: string, index: number, choice: string) {
+  const db = gameDatabase();
   const play = await loadPlay(id, index);
   if (!play.options.some((o) => o.id === choice)) return false;
   if (!play.choice) {

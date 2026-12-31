@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import postgres from "postgres";
 
 export function localDatabase() {
@@ -24,7 +25,13 @@ export function gameDatabase() {
       const url = process.env.GAME_DATABASE_URL;
       if (!url) throw Error("Production database not configured");
       pool = postgres(url, {
-        ssl: "verify-full",
+        ssl: {
+          ca: readFileSync(
+            process.cwd() + "/supabase/prod-ca-2021.crt",
+            "utf8",
+          ),
+          rejectUnauthorized: true,
+        },
         prepare: false,
         max: 2,
         idle_timeout: 10,

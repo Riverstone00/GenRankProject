@@ -1,0 +1,7 @@
+.env*
+.vercel
+supabase/.temp
+supabase/.branches
+test-results
+playwright-report
+*.log
