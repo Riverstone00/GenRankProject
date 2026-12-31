@@ -46,7 +46,7 @@ export default async function Result({
       <div className="kicker">
         기준: {dateLabel(target.week)} · 게임 집계<span>연습 0점</span>
       </div>
-      <h1 className="verdict">
+      <h1 className="verdict" data-state={result.status}>
         {hit ? <CircleCheck /> : <CircleX />}
         {hit ? "정답이에요!" : "아쉬워요, 오답이에요"}
       </h1>
@@ -64,11 +64,19 @@ export default async function Result({
               <div className="bar" key={row.id}>
                 <div>
                   <b>{row.name}</b>
-                  {answers.includes(row.id) && <em>✓ 정답</em>}
+                  {answers.includes(row.id) && (
+                    <em>
+                      <CircleCheck size={14} aria-hidden /> 정답
+                    </em>
+                  )}
                   {choice === row.id && <em>내 선택</em>}
                 </div>
                 <div>
-                  <progress value={row.count} max={services.length} />
+                  <progress
+                    aria-label={row.name + " 언급 서비스 수"}
+                    value={row.count}
+                    max={services.length}
+                  />
                   <b>{row.count}곳</b>
                   <small>
                     {diff === null

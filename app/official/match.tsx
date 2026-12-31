@@ -1,7 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, Clock3, Check, CheckCircle2 } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import {
+  ArrowRight,
+  Clock3,
+  Check,
+  CircleCheck,
+  CircleX,
+  CircleMinus,
+  ClockAlert,
+} from "lucide-react";
 import type { GameItem, Mode } from "@/lib/official/game";
 import { Evidence } from "../evidence";
 import { Account } from "../account";
@@ -113,7 +121,20 @@ export function Match({
       clearInterval(timerId);
     };
   }, [mode, history]);
+  const question = useRef<HTMLHeadingElement>(null);
+  const receipt = useRef<HTMLDivElement>(null);
+  const focusAfter = useRef<"question" | "receipt" | null>(null);
+  useEffect(() => {
+    if (focusAfter.current === "question") question.current?.focus();
+    if (focusAfter.current === "receipt") receipt.current?.focus();
+    focusAfter.current = null;
+  }, [index, items]);
   function select(n: number) {
+    if (n === index) {
+      question.current?.focus();
+      return;
+    }
+    focusAfter.current = "question";
     setError("");
     setIndex(n);
     setOption(items[n].choice ?? "");
@@ -148,6 +169,7 @@ export function Match({
         setError(data.error);
         return;
       }
+      focusAfter.current = "receipt";
       setItems((old) => old.map((i) => (i.id === data.id ? data : i)));
       setOption(data.choice);
       window.history.replaceState(null, "", path + "?item=" + data.id);
@@ -279,7 +301,7 @@ export function Match({
                   "점"}
             </span>
           </div>
-          <div className="steps">
+          <div className="steps" role="group" aria-label="문제 이동">
             {items.map((i, n) => (
               <button
                 key={i.id}
@@ -301,7 +323,9 @@ export function Match({
             기준: {date(current.week)}
             {predict ? " → 예측 대상: " + date(current.target) : ""}
           </p>
-          <h2>{current.prompt}</h2>
+          <h2 ref={question} tabIndex={-1}>
+            {current.prompt}
+          </h2>
           <p>
             {predict
               ? "다음 주에 가장 많은 AI 서비스가 언급할 대상을 고르세요. 공동 1위도 적중으로 인정해요."
@@ -347,12 +371,14 @@ export function Match({
                   )}
                   {o.count !== undefined && (
                     <small>
-                      {o.count}곳 {o.correct ? " · ✓ 정답" : ""}
+                      {o.count}곳 {o.correct ? " · 정답" : ""}
                       {current.choice === o.id ? " · 내 선택" : ""}
                     </small>
                   )}
                 </span>
-                <i>✓</i>
+                <i aria-hidden>
+                  <Check size={16} strokeWidth={3} />
+                </i>
               </label>
             ))}
           </fieldset>
@@ -367,16 +393,31 @@ export function Match({
             </a>
           )}
           {current.choice && (
-            <div className="receipt" role="status">
+            <div
+              key={current.id + current.updated}
+              ref={receipt}
+              tabIndex={-1}
+              className="receipt"
+              data-state={current.state}
+              role="status"
+            >
               <b>
-                <CheckCircle2 size={18} />
+                {current.state === "miss" ? (
+                  <CircleX size={20} aria-hidden />
+                ) : current.state === "void" ? (
+                  <CircleMinus size={20} aria-hidden />
+                ) : current.state === "delayed" ? (
+                  <ClockAlert size={20} aria-hidden />
+                ) : (
+                  <CircleCheck size={20} aria-hidden />
+                )}
                 {predict
                   ? status(current, closed(current))
                   : current.state === "hit"
                     ? "정답 · +" + current.paid + "점"
                     : "오답 · 0점"}
               </b>
-              <p>저장한 선택 · {choiceName(current)}</p>
+              <p>내 선택 · {choiceName(current)}</p>
               {predict ? (
                 <small>
                   최초 접수 {time(current.submitted!)}

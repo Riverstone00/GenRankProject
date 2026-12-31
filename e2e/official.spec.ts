@@ -68,7 +68,8 @@ test("공식 퀴즈와 예측 저장, 수정, 새로고침, 내역 및 세션 �
         page.getByText("GenRank 질문 원문", { exact: false }),
       ).toHaveCount(0);
       await page.locator("label").first().click();
-      await page.getByText("정답 제출하기").click();
+      await page.getByText("정답 제출하기").press("Enter");
+      await expect(page.locator(".receipt")).toBeFocused();
       await expect(page.locator(".receipt")).toBeVisible();
       await page.reload();
       await expect(page.locator(".receipt")).toBeVisible();

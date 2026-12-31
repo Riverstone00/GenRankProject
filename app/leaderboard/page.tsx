@@ -1,10 +1,12 @@
 "use client";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Trophy } from "lucide-react";
 import type { Standing, Tab } from "@/lib/weekly/ranking";
 const tabs = { all: "종합", quiz: "퀴즈", prediction: "예측" };
 type Data = {
+  mode: Tab;
   week?: string;
   weeks: string[];
   rows: Standing[];
@@ -12,6 +14,7 @@ type Data = {
   predictions: boolean;
 };
 export default function Leaderboard() {
+  const reduce = useReducedMotion();
   const [week, setWeek] = useState("");
   const [mode, setMode] = useState<Tab>("all");
   const [data, setData] = useState<Data>();
@@ -27,7 +30,8 @@ export default function Leaderboard() {
         if (!r.ok) throw Error();
         const result = await r.json();
         if (!controller.signal.aborted) {
-          setData(result);
+          setError(false);
+          setData({ ...result, mode });
           setLoading(false);
         }
       })
@@ -71,7 +75,7 @@ export default function Leaderboard() {
           <b>{!loading && (data.provisional ? "잠정 순위" : "정산 완료")}</b>
         </div>
       )}
-      <div className="steps">
+      <div className="steps" role="group" aria-label="랭킹 종류">
         {(Object.keys(tabs) as Tab[]).map((k) => (
           <button
             key={k}
@@ -88,17 +92,20 @@ export default function Leaderboard() {
           </button>
         ))}
       </div>
-      {loading ? (
-        <p role="status">순위를 불러오고 있어요.</p>
-      ) : error ? (
+      {loading && (
+        <p className={data ? "sr-only" : ""} role="status">
+          순위를 불러오고 있어요.
+        </p>
+      )}
+      {!data && loading ? null : error ? (
         <button onClick={() => location.reload()}>순위 다시 불러오기</button>
       ) : (
         <>
-          {data?.week && !data.predictions && mode !== "quiz" && (
+          {data?.week && !data.predictions && data.mode !== "quiz" && (
             <p className="hint">이 주에는 전주에 접수한 예측이 없어요.</p>
           )}
           {me && (
-            <div className="my-rank">
+            <div className="my-rank" role="status">
               내 순위{" "}
               <b>
                 {me.rank}위 · {me.score}점
@@ -106,7 +113,10 @@ export default function Leaderboard() {
             </div>
           )}
           {data?.rows.length ? (
-            <table>
+            <table aria-busy={loading} className={loading ? "updating" : ""}>
+              <caption className="sr-only">
+                {data.week} 주간 {tabs[data.mode ?? mode]} 랭킹
+              </caption>
               <thead>
                 <tr>
                   <th>순위</th>
@@ -117,7 +127,12 @@ export default function Leaderboard() {
               </thead>
               <tbody>
                 {data.rows.map((r) => (
-                  <tr key={r.nickname} className={r.mine ? "mine" : ""}>
+                  <motion.tr
+                    layout={reduce ? false : "position"}
+                    transition={{ layout: { duration: 0.32, ease: "easeOut" } }}
+                    key={r.nickname}
+                    className={r.mine ? "mine" : ""}
+                  >
                     <td>{r.rank}</td>
                     <td>
                       {r.nickname}
@@ -125,7 +140,7 @@ export default function Leaderboard() {
                     </td>
                     <td>{r.plays}회</td>
                     <td>{r.score}점</td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>

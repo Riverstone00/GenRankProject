@@ -950,3 +950,134 @@ blockquote {
     font-size: 13px;
   }
 }
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 10;
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+.skip:not(:focus) {
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+#content:focus {
+  outline: none;
+}
+nav a {
+  min-height: 44px;
+  position: relative;
+}
+nav a[aria-current] {
+  color: var(--purple);
+}
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  border-radius: 4px;
+}
+.steps button,
+.weeks a,
+.sub,
+.evidence summary {
+  min-height: 44px;
+}
+.weeks a {
+  display: inline-flex;
+  align-items: center;
+}
+.steps button {
+  min-width: 44px;
+}
+.receipt,
+.match h2 {
+  scroll-margin-block: 24px;
+}
+.receipt[data-state="miss"] {
+  color: #912040;
+  background: #ffeaf0;
+}
+.verdict[data-state="miss"] {
+  color: #a32249;
+}
+.bar em {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.standings table.updating {
+  opacity: 0.6;
+}
+.standings tbody tr {
+  background: white;
+}
+.standings tbody .mine {
+  background: #eeeaff;
+}
+.standings tbody td:first-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.standings tbody td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .receipt {
+    animation: enter 0.24s ease-out both;
+  }
+  .receipt b svg,
+  .verdict svg {
+    animation: reveal 0.32s ease-out both;
+  }
+  .bar progress {
+    transform-origin: left;
+    animation: fill-bar 0.42s ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      transform: scale(0.65);
+    }
+    70% {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes fill-bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action:hover,
+  .mode[href]:hover {
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    gap: 4px;
+    padding-bottom: 0;
+  }
+  nav a {
+    justify-content: center;
+  }
+  .weeks {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
