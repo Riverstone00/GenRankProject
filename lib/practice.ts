@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient } from "./supabase/server";
 
-async function replayUser(readOnly = false) {
+async function practiceUser(readOnly = false) {
   const client = await createClient(readOnly);
   const { data } = await client.auth.getUser();
   return data.user?.id ?? null;
@@ -9,7 +9,7 @@ async function replayUser(readOnly = false) {
 
 export async function completedReplay(ids: string[]) {
   if (!ids.length) return new Map<string, string>();
-  const user = await replayUser(true);
+  const user = await practiceUser(true);
   if (!user) return new Map<string, string>();
   const rows = await db<
     { base_id: string; target_id: string }[]
@@ -117,9 +117,9 @@ export async function begin(mode: Mode, week: string, categories: string[]) {
   if (!tasks.length) return null;
   const session = await owner(true);
   await db`delete from public.practice_runs where expires_at<now()`;
-  const user = mode === "prediction" ? await replayUser() : null;
+  const user = await practiceUser();
   const [run] =
-    await db`insert into public.practice_runs(owner_id,mode,tasks,replay_user) values(${session},${mode},${db.json(tasks)},${user}) returning id`;
+    await db`insert into public.practice_runs(owner_id,mode,tasks,player_id) values(${session},${mode},${db.json(tasks)},${user}) returning id`;
   return run.id as string;
 }
 export async function loadPlay(id: string, index: number) {
@@ -165,17 +165,23 @@ export async function record(id: string, index: number, choice: string) {
   const play = await loadPlay(id, index);
   if (!play.options.some((o) => o.id === choice)) return false;
   if (!play.choice) {
-    const user = play.mode === "prediction" ? await replayUser() : null;
+    const user = await practiceUser();
     await db`with submitted as (
-      update public.practice_runs set replay_user=case when replay_user=${user} then replay_user end,
+      update public.practice_runs set player_id=case when player_id=${user} then player_id end,
       choices=array_append(choices,${choice}::text)
       where id=${id} and owner_id=${play.session} and cardinality(choices)=${index} and expires_at>now()
-      returning tasks, choices, replay_user, mode
+      returning tasks, choices, player_id, mode
     )
-    insert into public.replay_completed(user_id,base_id,target_id)
-    select replay_user,(task->>'base')::uuid,(task->>'target')::uuid
+    , saved_quiz as (
+        insert into public.free_quiz_answers(user_id,snapshot_id,choice)
+        select player_id,(tasks->(${index}::int)->>'base')::uuid,${choice}
+        from submitted where mode='quiz' and player_id is not null
+        on conflict do nothing
+      )
+      insert into public.replay_completed(user_id,base_id,target_id)
+    select player_id,(task->>'base')::uuid,(task->>'target')::uuid
     from submitted, jsonb_array_elements(tasks) task
-    where mode='prediction' and replay_user=${user} and cardinality(choices)=jsonb_array_length(tasks)
+    where mode='prediction' and player_id=${user} and cardinality(choices)=jsonb_array_length(tasks)
     on conflict do nothing`;
   }
   return true;

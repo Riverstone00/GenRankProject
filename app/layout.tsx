@@ -19,6 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/official">공식전</Link>
             <Link href="/predict">예측</Link>
             <Link href="/leaderboard">랭킹</Link>
+            <Link href="/me/similarity">닮은 AI</Link>
             <Link href="/replay">
               <History size={17} />
               과거 체험

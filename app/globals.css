@@ -814,3 +814,139 @@ blockquote {
     font-size: 18px;
   }
 }
+.sim-filters,
+.sim-links {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+.sim-filters select,
+.sim-links a {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  padding: 12px 8px;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sim-filters select {
+  flex: 1;
+}
+.sim-filters select:nth-child(2) {
+  flex: 1.4;
+}
+.sim-head {
+  background: var(--ink);
+  color: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+.sim-head small {
+  color: #d4cdfd;
+}
+.sim-head h2 {
+  font-size: clamp(20px, 4vw, 26px);
+  margin: 10px 0;
+}
+.sim-head b {
+  color: var(--lime);
+}
+.sim-head progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--lime);
+}
+.similarity p,
+.sim-info {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.sim-list p,
+.sim-info {
+  color: var(--muted);
+}
+.sim-list details {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.sim-list summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.sim-list summary span,
+.sim-list summary svg {
+  color: var(--purple);
+  font-weight: 700;
+}
+.sim-list details[open] svg {
+  transform: rotate(180deg);
+}
+.sim-list i {
+  display: block;
+  grid-column: 1/-1;
+  background: #e9e5fa;
+  border-radius: 6px;
+  height: 7px;
+}
+.sim-list i i {
+  background: var(--purple);
+}
+.sim-list h3 {
+  margin: 18px 0 6px;
+  font-weight: 700;
+}
+.sim-list article {
+  background: #f6f6fb;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+.sim-list article b {
+  display: block;
+}
+.sim-list article p,
+.sim-info p {
+  margin: 8px 0;
+}
+.sim-info {
+  margin: 20px 0 28px;
+}
+.sim-info h2 {
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.sim-links {
+  flex-wrap: wrap;
+}
+.sim-links a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--purple);
+}
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    gap: 12px;
+    padding: 16px 0;
+  }
+  header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .sim-filters select {
+    padding: 12px 4px;
+    font-size: 13px;
+  }
+}

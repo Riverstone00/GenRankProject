@@ -13,8 +13,9 @@ export const dynamic = "force-dynamic";
 export default async function Categories({
   searchParams,
 }: {
-  searchParams: Promise<{ empty?: string }>;
+  searchParams: Promise<{ empty?: string; category?: string }>;
 }) {
+  const selected = (await searchParams).category;
   const rows = await catalog(),
     week = rows[0]?.responses.week ?? "";
   const items = available(rows, "quiz", week);
@@ -23,8 +24,9 @@ export default async function Categories({
       <div className="kicker">이번 주 퀴즈 · 연습</div>
       <h1>관심 분야를 골라 주세요</h1>
       <p>
-        {week && "기준: " + dateLabel(week) + " · "}여러 분야를 선택할 수 있어요.
-        공식 점수에는 반영되지 않아요.
+        {week && "기준: " + dateLabel(week) + " · "}여러 분야를 선택할 수
+        있어요. 공식 점수에는 반영되지 않아요. 로그인하면 첫 선택이 AI 유사도에
+        반영돼요.
       </p>
       {(await searchParams).empty && (
         <p role="alert">출제 가능한 분야를 하나 이상 선택해 주세요.</p>
@@ -42,6 +44,7 @@ export default async function Categories({
                     type="checkbox"
                     name="category"
                     value={key}
+                    defaultChecked={!!list.length && selected === key}
                     disabled={!list.length}
                   />
                   <Icon />
