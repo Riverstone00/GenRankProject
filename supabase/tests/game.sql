@@ -25,7 +25,13 @@ begin
   begin
     insert into public.ledger values(a,i,1,10,w,'quiz');
     raise exception 'duplicate award accepted';
-  exception when unique_violation then null; end;
+  exception
+    when unique_violation then null;
+    when raise_exception then
+      if sqlerrm <> 'invalid ledger sequence or total' then raise; end if;
+  end;
+  if (select sum(delta) from public.ledger where user_id=a and item_id=i) is distinct from 10
+    then raise exception 'duplicate award changed points'; end if;
   perform set_config('request.jwt.claim.sub',a::text,true);
   set local role authenticated;
   if (select count(*) from public.plays)<>1 or (select count(*) from public.ledger)<>1

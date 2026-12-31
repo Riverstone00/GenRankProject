@@ -1,8 +1,10 @@
-# GenRank 주간 예측 게임
+# 픽로그 · GenRank 주간 예측 게임
 
 [기능 명세 v0.3](GenRank_SPEC.md) · [공모전](https://www.genrank.com/ko-kr/contest) · [API v2](https://www.genrank.com/data/api)
 
-공식전과 예측 점수는 /leaderboard에서 결과 주별로 확인한다.
+[픽로그 시작하기](https://genrankproject.vercel.app) · [지난 문제 해설](https://genrankproject.vercel.app/archive) · [주간 랭킹](https://genrankproject.vercel.app/leaderboard)
+
+GenRank가 측정한 국내 AI 추천 기록으로 이번 주 퀴즈를 풀고 다음 주 결과를 예측한다. 분야별 연습과 과거 회차 체험은 공식 점수에 반영되지 않는다.
 
 ## Windows PowerShell
 
@@ -17,7 +19,7 @@ npm.cmd run dev
 http://localhost:3000 에서 확인한다. 빈 키로 홈 점검이 가능하다.
 NEXT_PUBLIC_ 변수에는 Supabase URL과 게시 가능 키만 둔다.
 GenRank 키, DB 관리 키, Cron 비밀값은 서버 전용이다. Google OAuth 비밀값은 Supabase Auth에서 관리한다.
-미리보기와 운영 프로젝트를 분리하고 자동 정산은 운영 검증 이후 활성화한다.
+운영 DB와 서버 전용 환경변수는 Vercel Production에서만 사용한다. 미리보기에서는 운영 데이터에 접근할 수 없다. 운영 DB 연결은 인증서 검증이 가능한 Supabase 풀러 주소를 사용한다.
 
 ## 검증
 
