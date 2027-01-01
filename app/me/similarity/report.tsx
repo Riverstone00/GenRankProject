@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ShareResult } from "@/app/share-result";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import type { report } from "@/lib/similarity-data";
@@ -109,6 +110,15 @@ export default function Similarity({
           data={state}
           topics={topics}
           open={open}
+          scope={
+            (topics[category] ?? "전체 분야") +
+            " · " +
+            (mode === "prediction"
+              ? "예측"
+              : mode === "quiz"
+                ? "퀴즈"
+                : "전체 모드")
+          }
           mode={mode}
         />
       )}
@@ -117,11 +127,13 @@ export default function Similarity({
 }
 function Results({
   data: d,
+  scope,
   topics,
   open,
   mode,
 }: {
   data: Report;
+  scope: string;
   topics: Record<string, string>;
   open: string[];
   mode: string;
@@ -161,10 +173,19 @@ function Results({
           </>
         )}
       </section>
+      {d.leaders.length > 0 && (
+        <ShareResult
+          path="/"
+          message={`픽로그 · 나와 닮은 AI\n${scope} · ${date(d.start)}~${date(d.finish)}\n${d.leaders.join(" · ")}와 첫 추천이 ${d.count}문제 중 ${d.stats[0].hits}번 일치했어요 (${pct(d.stats[0].hits)}).\n출처: GenRank.com API`}
+        />
+      )}
       {d.count > 0 && (
         <section className="box sim-list">
           <h2>AI별 일치율</h2>
-          <p>AI를 선택하면 최근 일치·불일치 사례를 볼 수 있어요.</p>
+          <p>
+            일치한 횟수 ÷ 비교한 문항 수로 계산해요. AI 이름을 눌러 실제 답변과
+            비교해 보세요.
+          </p>
           {d.stats.map((s) => (
             <details key={s.id}>
               <summary>
@@ -203,7 +224,9 @@ function Results({
                         rel="noreferrer"
                         href={
                           "https://www.genrank.com/ko-kr/q/" +
-                          encodeURIComponent(x.slug)
+                          encodeURIComponent(x.slug) +
+                          "?week=" +
+                          x.week
                         }
                       >
                         GenRank 원문 ↗

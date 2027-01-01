@@ -1,3 +1,5 @@
+import { publicMeta } from "@/lib/public-pages";
+export const metadata = publicMeta("home");
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { WeeklyPanel } from "./weekly-panel";
@@ -74,18 +76,19 @@ export default async function Home() {
             {week ? "기준: " + dateLabel(week) : "측정 자료 준비 중"}
           </div>
           <h1>
-            AI의 추천,
+            어느 AI와
             <br />
-            <span>맞혀볼래요?</span>
+            <span>통할까?</span>
           </h1>
           <p>
-            AI들이 가장 많이 언급한 답을 고르고 다음 주 1위까지 예측해 보세요.
+            AI들이 가장 많이 언급한 답을 맞혀 보세요. 한 문제만 풀어도 내 선택과
+            첫 추천이 같은 AI를 알 수 있어요.
           </p>
           <Link className="action" href={week ? "/categories" : "/replay"}>
             {week ? "연습 퀴즈 시작하기" : "지난 회차로 연습하기"}{" "}
             <ArrowRight />
           </Link>
-          <small>로그인 없이 연습할 수 있어요</small>
+          <small>로그인 없이 연습 · 매주 일요일 새 문제</small>
         </div>
         <Art />
       </section>

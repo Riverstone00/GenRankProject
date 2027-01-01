@@ -46,7 +46,7 @@ test("T01 T15 guest quiz, isolation, new question and reload", async ({
   await expect(page.locator(".bar")).toHaveCount(4);
   await expect(page.locator(".evidence details")).toHaveCount(6);
   await width(page);
-  await page.screenshot({ path: info.outputPath("result.png") });
+  await page.screenshot({ path: info.outputPath("result.png"), fullPage: true });
   const toggle = page.locator(".evidence > summary");
   const reply = page.locator(".evidence details").first();
   await expect(reply).toBeHidden();
@@ -57,6 +57,15 @@ test("T01 T15 guest quiz, isolation, new question and reload", async ({
   await width(page);
   await toggle.click();
   await expect(reply).toBeHidden();
+  await width(page);
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.locator(".share-result summary").click();
+  await page.getByText("문구 복사").click();
+  const text = await page.getByLabel("공유 문구").inputValue();
+  expect(text).toContain("/categories?category=");
+  expect(text).not.toContain(new URL(page.url()).pathname.split("/").pop()!);
   await width(page);
   const other = await browser.newContext({ baseURL });
   expect((await other.request.get(page.url())).status()).toBe(404);

@@ -6,6 +6,7 @@ test("T17 public archive and sources without JavaScript", async ({
 }) => {
   await page.goto("/archive");
   await page.locator('a[href^="/category/"]').first().click();
+  const previews = new Set<string>();
   for (const kind of ["category", "question", "entity"]) {
     if (kind !== "category")
       await page
@@ -28,12 +29,25 @@ test("T17 public archive and sources without JavaScript", async ({
       "content",
       /share/,
     );
+    const url = new URL(
+      (await page
+        .locator('meta[property="og:image"]')
+        .getAttribute("content"))!,
+    );
+    expect(url.searchParams.get("kind")).toBe(kind);
+    const image = await request.get(url.pathname + url.search);
+    expect(image.ok()).toBeTruthy();
+    const bytes = await image.body();
+    expect(bytes.length).toBeGreaterThan(10000);
+    previews.add(bytes.toString("base64"));
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
   }
+  expect(previews.size).toBe(3);
+  expect((await request.get("/share?kind=unknown&key=x")).status()).toBe(404);
   expect((await request.get("/share")).headers()["content-type"]).toContain(
     "image/png",
   );

@@ -11,6 +11,7 @@ import {
   ClockAlert,
 } from "lucide-react";
 import type { GameItem, Mode } from "@/lib/official/game";
+import { FirstChoice } from "../first-choice";
 import { Evidence } from "../evidence";
 import { Account } from "../account";
 
@@ -423,7 +424,26 @@ export function Match({
               </label>
             ))}
           </fieldset>
-          {current.source && (
+          {predict && current.source && (
+            <details className="trend-links">
+              <summary>측정 주별 GenRank 원문</summary>
+              {current.weeks.map(
+                (week, i) =>
+                  current.options.some((o) => o.trend?.[i] != null) && (
+                    <a
+                      key={week}
+                      href={current.source!.split("?")[0] + "?week=" + week}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="source"
+                    >
+                      {date(week)} ↗
+                    </a>
+                  ),
+              )}
+            </details>
+          )}
+          {!predict && current.source && (
             <a
               className="source"
               target="_blank"
@@ -476,6 +496,14 @@ export function Match({
                 </p>
               )}
             </div>
+          )}
+          {current.matches && (
+            <FirstChoice
+              key={current.id}
+              matches={current.matches}
+              week={date(current.week)}
+              path="/official"
+            />
           )}
           {current.evidence && current.source && (
             <Evidence rows={current.evidence} source={current.source} />

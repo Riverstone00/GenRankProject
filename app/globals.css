@@ -1279,3 +1279,97 @@ nav a[aria-current]::after {
     gap: 2px;
   }
 }
+
+.first-choice {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #d6cff8;
+  border-radius: 20px;
+  background: #f1eeff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.first-choice h2,
+.share-result summary,
+.share-result button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.first-choice h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.first-choice ul,
+.share-result div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+}
+.first-choice li {
+  list-style: none;
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  color: var(--purple);
+  background: white;
+  overflow-wrap: anywhere;
+}
+.first-choice small,
+.share-result small,
+.share-result span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.share-result {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.share-result summary,
+.trend-links summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-weight: 700;
+  padding: 12px 0;
+}
+.share-result summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.share-result[open] summary::after {
+  content: "−";
+}
+.share-result p {
+  white-space: pre-line;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+.share-result div {
+  margin: 12px 0;
+}
+.share-result button {
+  border-radius: 12px;
+  background: white;
+  color: var(--purple);
+  border: 1px solid var(--line);
+  min-height: 44px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.share-result button:last-child {
+  background: var(--purple);
+  color: white;
+}
+.share-result textarea {
+  width: 100%;
+  height: 160px;
+  font: inherit;
+}
+.trend-links a.source {
+  display: inline-block;
+  padding: 12px 14px 12px 0;
+}

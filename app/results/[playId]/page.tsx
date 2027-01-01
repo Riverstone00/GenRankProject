@@ -1,4 +1,6 @@
 import { evidence } from "@/lib/genrank/evidence";
+import { matchingServices } from "@/lib/similarity";
+import { FirstChoice } from "@/app/first-choice";
 import { Evidence } from "@/app/evidence";
 import Link from "next/link";
 import { dateLabel, evaluate, loadPlay } from "@/lib/practice";
@@ -104,6 +106,19 @@ export default async function Result({
           GenRank 질문 원문 ↗
         </a>
       </div>
+      <FirstChoice
+        matches={matchingServices(
+          services,
+          item.candidates.map((c) => c.id),
+          choice,
+        )}
+        week={dateLabel(target.week)}
+        path={
+          replay
+            ? "/replay?week=" + play.base.week
+            : "/categories?category=" + encodeURIComponent(target.category)
+        }
+      />
       <Evidence
         rows={evidence(
           services,
@@ -127,6 +142,11 @@ export default async function Result({
             ? "이번 주 퀴즈 풀기"
             : "과거 회차 체험하기"}
       </Link>
+      {!next && (
+        <Link className="sub" href="/me/similarity">
+          나와 닮은 AI 리포트 보기
+        </Link>
+      )}
       <Link className="sub" href="/categories">
         분야 다시 고르기
       </Link>

@@ -1,3 +1,5 @@
+import { publicMeta } from "@/lib/public-pages";
+export const metadata = publicMeta("categories");
 import { available, catalog, dateLabel, topics } from "@/lib/practice";
 import { start } from "../actions";
 import {

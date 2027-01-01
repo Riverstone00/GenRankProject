@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { compare, type Answer } from "../lib/similarity";
+import { matchingServices, compare, type Answer } from "../lib/similarity";
 function answer(n: number, ids = ["a", "a", "b", "c"]): Answer {
   const base = {
     week: "2026-12-27",
@@ -31,6 +31,14 @@ function answer(n: number, ids = ["a", "a", "b", "c"]): Answer {
     week: base.week,
   };
 }
+test("Single answer excludes tied and duplicate services even on a miss", () => {
+  const a = answer(1);
+  const services = a.base.services;
+  services[2].entities.push({ id: "a", name: "a", rank: 2 });
+  expect(
+    matchingServices([...services, services[1]], a.candidates!, a.choice),
+  ).toEqual({ compared: 2, total: 4, names: ["AI0"] });
+});
 const all = (a: Answer[]) => compare(a, "all", "all");
 test("T11 threshold, shared leaders and examples", () => {
   const rows = Array.from({ length: 10 }, (_, i) =>

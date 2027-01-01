@@ -1,12 +1,10 @@
+import { publicMeta } from "@/lib/public-pages";
+export const metadata = publicMeta("archive");
 import Link from "next/link";
 import { archive, pathFor } from "@/lib/archive";
 import { topics, dateLabel } from "@/lib/practice";
 export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "지난 문제 해설 | 픽로그",
-  description: "주차별 AI 추천 퀴즈의 정답과 근거를 살펴보세요.",
-  alternates: { canonical: "/archive" },
-};
+
 export default async function Page() {
   const rows = await archive();
   return (

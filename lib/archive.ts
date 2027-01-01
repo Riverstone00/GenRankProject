@@ -43,3 +43,22 @@ export const paths = async () => [
     ]),
   ),
 ];
+
+export async function archiveTitle(kind: string, key: string) {
+  const rows = (await archive()).filter((r) =>
+    kind === "category"
+      ? r.category === key
+      : kind === "question"
+        ? r.slug === key
+        : kind === "entity" && r.counts.some((o) => o.id === key),
+  );
+  if (!rows.length) return null;
+  const first = rows[0];
+  const name =
+    kind === "category"
+      ? topics[key]
+      : kind === "question"
+        ? first.prompt
+        : first.counts.find((o) => o.id === key)!.name;
+  return { kind, key, name, rows };
+}

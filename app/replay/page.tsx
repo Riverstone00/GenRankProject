@@ -1,3 +1,5 @@
+import { publicMeta } from "@/lib/public-pages";
+export const metadata = publicMeta("replay");
 import {
   available,
   completedReplay,

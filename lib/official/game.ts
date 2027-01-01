@@ -1,3 +1,4 @@
+import { matchingServices } from "../similarity";
 import { evidence } from "../genrank/evidence";
 import type { Sql, TransactionSql } from "postgres";
 import { tally, type Snapshot } from "../genrank/m1";
@@ -152,7 +153,14 @@ function view(row: Row) {
       };
     }),
     ...(reveal
-      ? { evidence: evidence(row.base.services, row.candidates) }
+      ? {
+          evidence: evidence(row.base.services, row.candidates),
+          matches: matchingServices(
+            row.base.services.filter((s) => row.services.includes(s.id)),
+            row.candidates,
+            row.choice!,
+          ),
+        }
       : {}),
     ...(prediction || reveal
       ? {

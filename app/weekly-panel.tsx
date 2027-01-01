@@ -99,7 +99,7 @@ function Progress({ signedIn }: { signedIn: boolean }) {
                   : rounds
                     ? "다음 회차 준비 중"
                     : quiz
-                      ? "같은 문제로 겨뤄요. 정답당 10점"
+                      ? "추천 1위를 맞히면 10점"
                       : "다음 주 1위를 맞히면 20점"}
               </p>
             </div>

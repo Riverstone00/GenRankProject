@@ -30,6 +30,25 @@ function first(service: Service, options: string[]) {
   if (winners.size !== 1) return { error: "첫 추천 동률" } as const;
   return { id: [...winners][0] } as const;
 }
+// A single round can show the available evidence even when the 12-week
+// comparison requires excluding the entire question.
+export function matchingServices(
+  services: Service[],
+  options: string[],
+  choice: string,
+) {
+  const unique = services.filter(
+    (s) => services.filter((x) => x.id === s.id).length === 1,
+  );
+  const valid = unique
+    .map((s) => ({ name: s.name, ...first(s, options) }))
+    .filter((s) => s.id);
+  return {
+    compared: valid.length,
+    total: new Set(services.map((s) => s.id)).size,
+    names: valid.filter((s) => s.id === choice).map((s) => s.name),
+  };
+}
 export function compare(input: Answer[], mode: string, category: string) {
   const models = (a: Answer) =>
     [...new Set(a.services ?? a.base.services.map((s) => s.id))].sort();
