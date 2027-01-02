@@ -46,3 +46,29 @@ test("방문 매장 선택과 지역 대체", async ({ page }) => {
   await page.getByLabel("방문 목적").selectOption({ label: "혼자" });
   await expect(page.getByRole("heading", { name: /1인분/ })).toBeVisible();
 });
+test("답변 전후 다음 버튼과 질문별 근거 및 직접 링크", async ({ page }) => {
+  await page.goto("/review");
+  const next = page.getByRole("button", { name: "다음", exact: true });
+  const links = page
+    .getByRole("group", { name: "지역별 GenRank 원문" })
+    .getByRole("link");
+  await expect(links).toHaveCount(7);
+  await expect(links.first()).toBeVisible();
+  await expect(page.getByText(/‘콘센트’ 표현/)).toBeVisible();
+  await expect(page.getByText(/‘디저트’ 표현/)).toHaveCount(0);
+  await next.click();
+  await expect(page.locator("#draft")).toHaveValue("");
+  await page.getByLabel("방문 목적").selectOption({ label: "대화" });
+  await expect(page.getByText(/‘테이블 간격’ 표현/)).toBeVisible();
+  await page.getByText("옆 테이블과 간격이 넉넉했어요.").click();
+  await next.click();
+  await expect(page.locator("#draft")).toHaveValue(/간격이 넉넉/);
+  await page.getByText("지역과 가게 선택", { exact: false }).click();
+  page.once("dialog", (d) => d.accept());
+  await page.locator("details select").selectOption({ label: "마포" });
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveAttribute(
+    "href",
+    /places-cafes--seoul-mapo\?week=/,
+  );
+});

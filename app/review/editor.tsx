@@ -42,8 +42,9 @@ export default function Editor({ data }: { data: typeof sample }) {
   const picked = here?.places.find((e) => e.id === place);
   const list = ranked(kind, stage, purpose, counts, picked?.topics),
     q = list[index % list.length];
-  const common = kind === "cafes" ? "디저트" : "혼밥|혼자";
-  const term = q.term.split("|")[0];
+  const term = q.term.replaceAll("|", " 또는 ");
+  const sourceUrl = (slug: string) =>
+    "https://www.genrank.com/ko-kr/q/" + slug + "?week=" + data.week;
   const date = data.week.replaceAll("-", ".");
   const matches =
     here?.places
@@ -240,6 +241,16 @@ export default function Editor({ data }: { data: typeof sample }) {
                   <p>
                     {picked.name} · 이 지역 질문에서 AI {picked.count}곳이
                     언급했어요.{" "}
+                    {here && (
+                      <a
+                        className={s.direct}
+                        href={sourceUrl(here.slug)}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        GenRank.com 원문 · {date} ↗
+                      </a>
+                    )}
                     <button
                       onClick={() => {
                         if (reset()) setPlace("");
@@ -263,42 +274,41 @@ export default function Editor({ data }: { data: typeof sample }) {
                 {(index % list.length) + 1} / {list.length}
               </span>
             </div>
-            <details className={s.source}>
-              <summary>
-                {here?.label ?? rows.length + "개 지역"} 추천 답변 {total}개 중
-                ‘{term}’ 관련 표현은 {counts[q.term]}개<br />
-                출처: GenRank.com · {date} · 원문 보기
-              </summary>
+            <div className={s.source}>
               <p>
-                {picked && (
-                  <span>
-                    {picked.topics.some((t) => t === q.term)
-                      ? picked.name +
-                        " 이름과 관련 표현이 한 줄에 나온 기록이 있어요. "
-                      : "매장별 근거가 부족해 지역 자료를 참고했어요. "}
-                  </span>
-                )}
-                ‘{common.replaceAll("|", " 또는 ")}’ 표현은 {counts[common]}개,
-                ‘{q.term.replaceAll("|", " 또는 ")}’ 표현은 {counts[q.term]}개의
-                답변에 나왔어요. 방문 목적과 표현 빈도로 질문 순서를 정해요.
-                시설 유무를 뜻하지 않아요.
+                {here?.label ?? rows.length + "개 지역"} 추천 답변 {total}개
+                {counts[q.term]
+                  ? ` 중 ${counts[q.term]}개에서 ‘${term}’ 표현을 찾았어요.`
+                  : `에서 ‘${term}’ 표현은 한 번도 나오지 않았어요.`}
               </p>
-              {sources.map((r) => (
-                <a
-                  key={r.slug}
-                  target="_blank"
-                  rel="noreferrer"
-                  href={
-                    "https://www.genrank.com/ko-kr/q/" +
-                    r.slug +
-                    "?week=" +
-                    data.week
-                  }
-                >
-                  {r.label} 원문 <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </details>
+              {picked && (
+                <p>
+                  {picked.topics.some((t) => t === q.term)
+                    ? picked.name + " 이름과 이 표현이 같은 줄에 등장했어요."
+                    : "매장별 근거가 부족해 지역 자료를 참고했어요."}
+                </p>
+              )}
+              <div>출처: GenRank.com · {date}</div>
+              <div
+                className={s.links}
+                role="group"
+                aria-label="지역별 GenRank 원문"
+              >
+                {sources.map((r) => (
+                  <a
+                    key={r.slug}
+                    target="_blank"
+                    rel="noreferrer"
+                    href={sourceUrl(r.slug)}
+                    aria-label={r.label + " GenRank 원문"}
+                  >
+                    {r.label}
+                    {here ? " 원문" : ""}
+                    <ArrowUpRight size={13} aria-hidden />
+                  </a>
+                ))}
+              </div>
+            </div>
             <h2 aria-live="polite">{q.ask}</h2>
             {q.options.map((t) => (
               <button
@@ -314,7 +324,7 @@ export default function Editor({ data }: { data: typeof sample }) {
             <div className={s.actions}>
               <a href="#draft">{body ? "초안 확인하기" : "직접 쓰기"}</a>
               <button className={s.next} onClick={() => setIndex(index + 1)}>
-                {answers[q.term] ? "다음 질문" : "건너뛰기"}
+                다음
                 <ChevronRight size={18} />
               </button>
             </div>
