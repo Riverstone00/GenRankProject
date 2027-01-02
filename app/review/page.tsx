@@ -1,11 +1,22 @@
 import sample from "@/lib/review/sample.json";
+import { entries, meta } from "@/lib/review/public";
 import Editor from "./editor";
-export const metadata = {
-  title: "빈칸리뷰",
-  description:
-    "카페와 식당에서 직접 확인한 사실을 골라 리뷰 초안을 작성해 보세요.",
-  robots: { index: false },
-};
-export default function Page() {
-  return <Editor data={sample} />;
+export const metadata = meta();
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string }>;
+}) {
+  const from = (await searchParams).from;
+  const entry = from ? entries.get(from) : undefined;
+  return (
+    <Editor
+      data={sample}
+      initial={{
+        kind: entry?.rows[0].kind,
+        region: entry?.rows.length === 1 ? entry.rows[0].region : "",
+        place: entry?.place?.id,
+      }}
+    />
+  );
 }

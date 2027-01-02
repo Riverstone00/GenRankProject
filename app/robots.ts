@@ -6,6 +6,6 @@ export default function robots() {
       disallow:
         process.env.VERCEL_ENV === "preview" ? "/" : ["/api/", "/auth/"],
     },
-    sitemap: site + "/sitemap.xml",
+    sitemap: [site + "/sitemap.xml", site + "/review/sitemap.xml"],
   };
 }

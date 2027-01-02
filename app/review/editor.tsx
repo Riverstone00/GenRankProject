@@ -22,11 +22,19 @@ import {
 import s from "./review.module.css";
 
 type Answer = { original: string; text: string; stage: number };
-export default function Editor({ data }: { data: typeof sample }) {
-  const [kind, setKind] = useState<Kind>("cafes"),
-    [region, setRegion] = useState(""),
+export default function Editor({
+  data,
+  initial,
+}: {
+  data: typeof sample;
+  initial: { kind?: string; region: string; place?: string };
+}) {
+  const [kind, setKind] = useState<Kind>(
+      initial.kind === "dining" ? "dining" : "cafes",
+    ),
+    [region, setRegion] = useState(initial.region),
     [query, setQuery] = useState(""),
-    [place, setPlace] = useState("");
+    [place, setPlace] = useState(initial.place ?? "");
   const [stage, setStage] = useState(1),
     [purpose, setPurpose] = useState(0),
     [index, setIndex] = useState(0);
@@ -136,7 +144,9 @@ export default function Editor({ data }: { data: typeof sample }) {
         </button>
       </div>
       <div className={s.intro}>
-        <h1>리뷰, 뭐라고 쓰지?</h1>
+        <h1>
+          리뷰, <span>뭐라고 쓰지?</span>
+        </h1>
         <p>직접 본 것 하나만 골라도 첫 문장이 완성돼요.</p>
       </div>
       <div className={s.columns}>
@@ -267,12 +277,44 @@ export default function Editor({ data }: { data: typeof sample }) {
               주세요.
             </p>
           </details>
-          <section className={s.question}>
+          <section id="prompt" tabIndex={-1} className={s.question}>
             <div className={s.tag}>
               빈칸 채우기{" "}
               <span>
                 {(index % list.length) + 1} / {list.length}
               </span>
+            </div>
+            <progress
+              aria-label="질문 순서"
+              value={(index % list.length) + 1}
+              max={list.length}
+            />
+            <h2 aria-live="polite" aria-atomic="true">
+              {q.ask}
+            </h2>
+            {q.options.map((t) => (
+              <button
+                className={s.option}
+                key={t}
+                onClick={() => select(t)}
+                aria-pressed={answers[q.term]?.original === t}
+              >
+                <i>{answers[q.term]?.original === t && <Check size={16} />}</i>
+                {t}
+              </button>
+            ))}
+            <div className={s.actions}>
+              <a href="#draft">{body ? "초안 확인하기" : "직접 쓰기"}</a>
+              <button
+                className={s.next}
+                onClick={() => {
+                  setIndex(index + 1);
+                  document.getElementById("prompt")?.focus();
+                }}
+              >
+                다음
+                <ChevronRight size={18} />
+              </button>
             </div>
             <div className={s.source}>
               <p>
@@ -308,25 +350,20 @@ export default function Editor({ data }: { data: typeof sample }) {
                   </a>
                 ))}
               </div>
-            </div>
-            <h2 aria-live="polite">{q.ask}</h2>
-            {q.options.map((t) => (
-              <button
-                className={s.option}
-                key={t}
-                onClick={() => select(t)}
-                aria-pressed={answers[q.term]?.original === t}
-              >
-                <i>{answers[q.term]?.original === t && <Check size={16} />}</i>
-                {t}
-              </button>
-            ))}
-            <div className={s.actions}>
-              <a href="#draft">{body ? "초안 확인하기" : "직접 쓰기"}</a>
-              <button className={s.next} onClick={() => setIndex(index + 1)}>
-                다음
-                <ChevronRight size={18} />
-              </button>
+              {sources.length > 1 && (
+                <details key={q.term} className={s.breakdown}>
+                  <summary>지역별 집계 보기</summary>
+                  <p>‘{term}’ 포함 답변 수 / 전체 답변 수</p>
+                  {sources.map((r) => (
+                    <div key={r.slug}>
+                      <span>{r.label}</span>
+                      <span>
+                        {combine([r]).counts[q.term] ?? 0} / {r.total}
+                      </span>
+                    </div>
+                  ))}
+                </details>
+              )}
             </div>
           </section>
         </div>
@@ -408,8 +445,20 @@ export default function Editor({ data }: { data: typeof sample }) {
           <small role="status">
             {notice || "게시 전 내용을 확인하세요. 새로고침하면 지워져요."}
           </small>
+          <a className={s.back} href="#prompt">
+            질문으로 돌아가기 ↑
+          </a>
         </aside>
       </div>
+      <nav className={s.directory} aria-label="업종별 근거">
+        <strong>GenRank 추천 답변 살펴보기</strong>
+        <a href="/review/category/cafes" target="_blank" rel="noreferrer">
+          카페 기록 ↗
+        </a>
+        <a href="/review/category/dining" target="_blank" rel="noreferrer">
+          음식점 기록 ↗
+        </a>
+      </nav>
     </main>
   );
 }

@@ -72,3 +72,61 @@ test("답변 전후 다음 버튼과 질문별 근거 및 직접 링크", async 
     /places-cafes--seoul-mapo\?week=/,
   );
 });
+test("JS 없이 공개 기록, 출처, 공유 이미지와 사이트맵 확인", async ({
+  browser,
+  request,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  const xml = await (await request.get("/review/sitemap.xml")).text();
+  await page.goto("/review");
+  const titles = new Set<string>();
+  for (const prefix of ["category", "question", "place", ""]) {
+    const path = new URL(page.url()).pathname;
+    expect(xml).toContain(path + "</loc>");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      new RegExp(path + "$"),
+    );
+    titles.add(await page.title());
+    await expect(
+      page.locator('main a[href*="genrank.com/ko-kr/q/"]').first(),
+    ).toBeVisible();
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    const card = new URL(image!);
+    const response = await request.get(card.pathname + card.search);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    if (prefix) {
+      const href = await page
+        .locator('main a[href^="/review/' + prefix + '/"]')
+        .first()
+        .getAttribute("href", { timeout: 3000 });
+      await page.goto(href!);
+    }
+  }
+  expect(titles.size).toBe(4);
+  expect((await request.get("/review/place/invalid")).status()).toBe(404);
+  await page.close();
+});
+test("다섯 화면 너비에서 키보드로 질문 이동과 초안 편집", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/review");
+    await page.getByText("제 자리 옆에 콘센트가 보여요.").click();
+    await page
+      .getByRole("button", { name: "다음", exact: true })
+      .press("Enter");
+    await expect(page.locator("#prompt")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#prompt button").first()).toBeFocused();
+    await page.getByLabel("문장 1 수정").fill("창가 자리에서 작업했어요.");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
