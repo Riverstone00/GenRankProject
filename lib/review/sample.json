@@ -1,0 +1,4233 @@
+{
+ "week": "2026-12-27",
+ "samples": [
+  {
+   "kind": "cafes",
+   "region": "seoul-jung",
+   "label": "을지로",
+   "slug": "places-cafes--seoul-jung",
+   "total": 6,
+   "counts": {
+    "디저트": 5,
+    "콘센트": 0,
+    "좌석|자리": 3,
+    "조용|소음": 4,
+    "혼밥|혼자": 2,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 2,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 1,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 0
+   },
+   "places": [
+    {
+     "id": "62d5ddcd-1289-4eb8-8501-481b13583a20",
+     "name": "공간갑",
+     "count": 4,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "d7a21946-5de1-4a2a-b807-e001c0c4101c",
+     "name": "호랑이",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "887e0a44-f8c2-4f98-a756-84cc3c9a086e",
+     "name": "호텔수선화",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "bcbd0dab-2b08-428d-b38a-053c23fd83dc",
+     "name": "적당",
+     "count": 2,
+     "topics": [
+      "좌석|자리",
+      "디저트"
+     ]
+    },
+    {
+     "id": "2ae05c10-6f54-4b5b-899d-962d478aa4e3",
+     "name": "피즈소셜클럽",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "5b4e95c8-f285-4781-a0e8-d8a9af352c0e",
+     "name": "커피한약방",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "20047400-7099-4ad3-80ed-565181ed7697",
+     "name": "콘티뉴이티 을지로",
+     "count": 2,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "54b9d3c8-de10-405c-a080-5951236c829f",
+     "name": "파인즈",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fd40a2d8-68fc-4cc7-9f0d-ba507a55f78c",
+     "name": "챔프커피 제3작업실",
+     "count": 1,
+     "topics": [
+      "좌석|자리",
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "f9486e3e-f182-4f54-a010-0929a8253026",
+     "name": "79 파운야드 을지로3가점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e8a597cb-da9f-45a4-aa14-f49222f5d9db",
+     "name": "을지다방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "59fd02bc-ce59-4b1a-8314-409330cfa98b",
+     "name": "바캉스 커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e82c3831-5e54-4638-99d9-562fa1c89742",
+     "name": "알렉스룸 을지로3가",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9462111b-96b1-4e80-ba87-b239603bbc09",
+     "name": "구움양과",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "85371a09-31da-4182-a2a6-abaead2b9d45",
+     "name": "분카샤",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9f621da6-a6c6-4a40-8680-19b0b9df4616",
+     "name": "콘웨이커피 을지로점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "81fc1d97-b3a4-4e4c-9b46-4f390ed206ec",
+     "name": "인현골방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7504a1be-300b-4b8d-a373-372353ad7918",
+     "name": "을지로가라오케",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "26434621-782c-419f-a02d-13e640527547",
+     "name": "백두강산",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "172b1e74-5dd1-4be9-9915-c6fdc62d6697",
+     "name": "로우커피스탠드 을지로",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "27c25eba-1c32-4791-867a-d0ac0c2d279d",
+     "name": "조지서울",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8894ccf5-5494-4c31-aa3e-9e167f44d99d",
+     "name": "컨티뉴이티",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9f582e4e-34f0-48c5-b839-1d798777346e",
+     "name": "아사시(ASASI)",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8e6b4895-bd03-48b4-bc0f-f349cde16c62",
+     "name": "필요의 방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4b59f2f9-bcd2-41d0-bb96-d4612ca633ab",
+     "name": "혜민당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2648a663-0586-4948-a64f-a6b5fd5d66f5",
+     "name": "죠지 서울",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5c91de46-1633-47a0-a897-a72bf8609048",
+     "name": "카페느티",
+     "count": 1,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "fe2304e9-6d71-4382-af7c-fd278a9dcf25",
+     "name": "브루클린커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b210d293-bea9-4170-ba18-2f97616791e9",
+     "name": "커뮤트",
+     "count": 1,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "90ea5cbc-4088-41c0-b460-f1e9f38e4980",
+     "name": "을지로 문덕카페 을지로3가점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "59baf966-30a8-40fd-944c-08d4049f8848",
+     "name": "헨젤과 그레텔",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2c25f2b2-02c1-45a2-87e6-8f2de9b4bb21",
+     "name": "애프터올",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5f617eaf-44d8-43b5-9108-b8b06cc7b730",
+     "name": "살롱컵오브티",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "06c0b158-438c-4239-9a95-47305a4e0271",
+     "name": "아트쉬프트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d5338404-0461-463c-8b92-7b4e2a18795e",
+     "name": "어펜드커피로스터스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a39b106f-4b46-48ca-ac57-96e4bfd6462a",
+     "name": "로스터리카페 요정",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "68ece8e9-5859-46f3-9918-8767e2c940b9",
+     "name": "을지루이스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "50e7af43-eec5-49f7-b7b6-79b21f4de5f1",
+     "name": "콜렉티보 을지로 파인에비뉴점",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "seoul-gangnam",
+   "label": "강남",
+   "slug": "places-cafes--seoul-gangnam",
+   "total": 6,
+   "counts": {
+    "디저트": 6,
+    "콘센트": 0,
+    "좌석|자리": 4,
+    "조용|소음": 4,
+    "혼밥|혼자": 1,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 1,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 1,
+    "노트북": 1,
+    "가방": 1,
+    "맵기|매운": 0,
+    "주차": 1
+   },
+   "places": [
+    {
+     "id": "11cab920-ee97-4ca9-8182-badea95e5ecb",
+     "name": "셀렉티드닉스",
+     "count": 4,
+     "topics": [
+      "디저트",
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "b3b24e67-cc8b-48c8-9c90-5486298f045d",
+     "name": "알베르",
+     "count": 3,
+     "topics": [
+      "가방"
+     ]
+    },
+    {
+     "id": "64d35328-3350-4020-8f90-8e02c67de96d",
+     "name": "베이커스트 브라운",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "3e2f04df-30c0-40dd-bb85-55420ac6ddf0",
+     "name": "프라텔리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "94dab3fe-25ce-4125-b496-ad1ddef12691",
+     "name": "소나(SONA)",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "d439fd3c-5f6d-46bb-9d23-d50fd3cacd36",
+     "name": "썸띵어바웃커피",
+     "count": 1,
+     "topics": [
+      "디저트",
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "1e0f68c3-13de-4e5a-945e-d93f83bf4ef0",
+     "name": "쿠라우니",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4051ceca-2f86-45f2-ad51-84e427226f7d",
+     "name": "아임뮤트 로스터리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9022f6c5-33fa-4d4a-8198-928544bf68fe",
+     "name": "스탠다드 시스템 커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e0975714-8aac-41cf-a2a1-1093692a5210",
+     "name": "가배도 신논현",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8ea4225f-ce22-4b86-9aca-1dc4c6a8cee7",
+     "name": "라브리크 서울",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c78cffef-ce7d-4dd2-a95e-983485d62ee3",
+     "name": "어퍼앤언더",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "40cddba0-f09c-48f2-aa00-c866b14fb1ff",
+     "name": "카페 정월",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b04a2548-ffcc-4def-8100-cd2e6dbb7a70",
+     "name": "셀프시그니처",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "24bac703-47ac-4535-93db-4046db9de4ad",
+     "name": "트리오드 강남역",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fc2f0744-c1da-4564-8916-f88c747202e2",
+     "name": "마일스톤 커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1caf462b-73f7-485b-be87-3759840bb1d3",
+     "name": "랄프스 커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "019165bc-a193-447e-a503-98c2160be02e",
+     "name": "누데이크",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "9af8b1af-7e6a-4dab-bfe0-0619875f2fd5",
+     "name": "에이비카페 At Bali 강남역",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "69a552d0-790e-418d-8470-1072fa891f21",
+     "name": "까치화방 카페 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5b801312-092a-469a-b408-79485ed71c95",
+     "name": "소나",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "fad6f24e-dd43-49d6-801c-f4fdcee3ef34",
+     "name": "테라로사",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "35da05fc-6773-4b6b-9529-9ecea9348dfd",
+     "name": "스탠다드브레드",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fbe5f525-51d1-4e51-997a-603b48fbe964",
+     "name": "한과와락",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "70c0fb44-68e4-4580-97f3-1f67198b7633",
+     "name": "기욤 청담점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2d292935-3530-477f-80d6-1650a1b242d7",
+     "name": "센티넬",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a9d41176-96cb-42c3-b135-feeaf915e707",
+     "name": "그라운드8",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9ac62166-47ef-47d4-b448-8c1789ac6a3e",
+     "name": "소과당 강남본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ac3d11af-4450-4459-a200-bc0f0af1e1f4",
+     "name": "구테로이테 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f7dd5f0e-5beb-4ffc-8028-cb8b3cfc28df",
+     "name": "마르케",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ac554d88-1d34-4e27-aee1-eedd8fd6f3f6",
+     "name": "노크 커피바 선릉",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6bc5a618-20ab-4244-b168-bc3e4f5c39c3",
+     "name": "퍼스트커피랩",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "6ce2de4a-5ee7-4691-9aba-11f245b0e01d",
+     "name": "카페 레이어프로젝트",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "seoul-mapo",
+   "label": "마포",
+   "slug": "places-cafes--seoul-mapo",
+   "total": 6,
+   "counts": {
+    "디저트": 6,
+    "콘센트": 0,
+    "좌석|자리": 4,
+    "조용|소음": 3,
+    "혼밥|혼자": 3,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 0,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 0
+   },
+   "places": [
+    {
+     "id": "92c92e56-e86f-42a9-9783-d9554d84a5a2",
+     "name": "프릳츠 도화점",
+     "count": 4,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "15da0c5b-8f68-4666-a2e3-164fbb58846c",
+     "name": "히포 브런치하우스",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "584226f3-43ef-4249-b0f2-0bf1f3ed5b2c",
+     "name": "할리스 공덕 경의선숲길점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "77d70f5b-7008-4a87-8d5d-ac9fccfe5939",
+     "name": "채그로",
+     "count": 2,
+     "topics": [
+      "조용|소음",
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "85a96e89-e50e-49bc-99de-d5327f507d9f",
+     "name": "잼잼",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "27e29730-708a-45d4-8ece-88f83ff1d10e",
+     "name": "일렉트릭쉽",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "da87d19e-5d05-4987-898a-e4ea2b85a02c",
+     "name": "두더지짜이집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "acf86d57-8556-4320-a0a1-9e979f87cb02",
+     "name": "문식빵",
+     "count": 1,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "38400c0f-b23e-4a96-9d30-f14b4564db06",
+     "name": "매일 카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3b74975f-c900-4e49-9cb7-2bafbad72a4c",
+     "name": "만월다방 한강점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7691a4ab-0c9f-4077-b3bc-f451e7f782e5",
+     "name": "비로소커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e8f08f7c-113c-4e54-8d67-8355d52f7229",
+     "name": "경성커피 도화점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cdbe7cbf-26e9-49a3-a23b-4cecd627a1b2",
+     "name": "커피냅 로스터스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "087cf16a-5f63-471c-8774-25d90115a62b",
+     "name": "퍼셉션 합정",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "22726119-3715-49c1-85bd-9f90d0c795ca",
+     "name": "산예",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9587a47d-e2a8-4416-afd4-3090feee8e1a",
+     "name": "엔엘커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "355a3eb1-dd72-4a02-a985-f7eb9d676c36",
+     "name": "퀜치 커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0a76b2cd-3edf-4167-8df3-5ab2dd2b8f35",
+     "name": "루즈도어",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5d5110d6-ddc6-4a8a-935d-4cd51191252d",
+     "name": "포멜로빈 공덕점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cfdac7de-d14e-4307-8247-99ecda5edec3",
+     "name": "허그하우스",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "bc05367e-6650-4133-83c4-60951db6264e",
+     "name": "버터앤쉘터 연남점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "d43339ff-0fbd-44fb-8455-e820f0b185dd",
+     "name": "발코니가든",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "188afe30-f1ba-4fc1-9a01-d6b9b4be54f9",
+     "name": "더블유오앤",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d12e9d07-9ea1-4fa2-b014-0c7d9f1fe96d",
+     "name": "카페 공명 홍대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d411422c-1399-4d0b-ba67-f9f793d01cdb",
+     "name": "앳더모먼트 연남",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7e247f78-976b-48f9-8def-3435386727e7",
+     "name": "버블룸",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a090778c-12d9-43f1-9a7b-6858117f18ca",
+     "name": "노호마리노 합정본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "eb98c198-0c9e-4d27-9cbb-4896ee7d9b61",
+     "name": "블러",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "15bac0da-32d1-4be1-acd7-ebc4f295f471",
+     "name": "미니멀비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2004745a-f8c5-47f4-a21d-5c80a2361406",
+     "name": "탁트커피로스터스",
+     "count": 1,
+     "topics": [
+      "디저트",
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "e940df99-5f57-4d1e-9ba9-7128523d6375",
+     "name": "숲길 holzwege",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "11719c93-bd9d-4a80-8aa3-f1d089695418",
+     "name": "문화비축기지 TANK6",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "04b697a4-a8f6-4f6f-ba7d-942e908f3168",
+     "name": "샌드스톤 커피랩",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "busan-haeundae",
+   "label": "해운대",
+   "slug": "places-cafes--busan-haeundae",
+   "total": 6,
+   "counts": {
+    "디저트": 6,
+    "콘센트": 0,
+    "좌석|자리": 3,
+    "조용|소음": 2,
+    "혼밥|혼자": 1,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 1,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 1
+   },
+   "places": [
+    {
+     "id": "7d77d2cd-6119-453b-acc5-f03c9f52a6b4",
+     "name": "금송덕미 해운대 해리단길점",
+     "count": 4,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "5b23cb83-4542-437f-bcfb-c407205716c4",
+     "name": "엣지993",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "f6d2ee63-f704-43d2-a5cf-5ac4803b5c39",
+     "name": "수월경화",
+     "count": 3,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "8eca8b8a-e81c-4c89-af97-9c40cc616560",
+     "name": "랑데자뷰 해운대점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "9da87465-c3bc-4a06-b9e7-9f8bea2c1aa6",
+     "name": "비비비당",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "b98b54ee-a79e-491b-87e2-a236775113d0",
+     "name": "히토",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "d4326d89-7ecd-48b8-8e4c-820d756b6ec5",
+     "name": "WHO'S WHO MUMU Bakery",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "3e0aac28-750d-4d06-b3c3-4b468974c92e",
+     "name": "스노잉클라우드",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c26c2992-5db7-454e-bf3f-2dad9aae1e78",
+     "name": "오후의 홍차",
+     "count": 1,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "3f3c0dd8-554f-4998-b560-df315d53109c",
+     "name": "메리윤",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "53776f06-aa07-4476-a78c-04ddcfdd1177",
+     "name": "오프온",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6e884b6a-27aa-4d17-bea9-d42aeb53ffaf",
+     "name": "시노베",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8c9b8728-058d-4ffa-b441-a86bb400c9ed",
+     "name": "OPS 해운대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "54b65bc1-1808-4bfb-b894-d4705b3ad8b3",
+     "name": "파도당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ef53d82b-78ff-46ea-bd80-1c00940de2f5",
+     "name": "프루터리 포레스트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "83a5bc01-a939-4162-923c-12be5ed59c39",
+     "name": "바다당 청사포점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "acc2dbc2-27af-4315-8168-39656dd291e7",
+     "name": "리플타운커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "50bc6f03-f955-40ea-b880-5ec1a1eeae3f",
+     "name": "카페해운대1994",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "821f16fd-1182-4b3a-b13b-951073d50c45",
+     "name": "모모스커피 마린시티점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8f6390bb-6c7a-4b92-b276-14caf0dfbde1",
+     "name": "타이드 해운대",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0244f098-75cd-4947-9a41-0a6872e02b20",
+     "name": "로우앤스윗 베이커리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "00ec93a4-86af-48af-bcf6-5d81ff5f4d40",
+     "name": "듀플릿 부산 해운대 해리단길점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "43ee6ab0-0ec8-44a4-8fc3-d31cdbfdb7c4",
+     "name": "오이라",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "d7e024e0-c4db-4201-ae97-a0abc477cafe",
+     "name": "미쥬아 해운대 해리단길점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "46d39aaa-0d8f-4dc1-b6f5-ec3f24743039",
+     "name": "송정 오션더레코드",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "943275d1-6dc7-4b06-9bf0-21452a841284",
+     "name": "카페리프 부산 송정 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "29600427-2bdd-4af9-8035-47481434cf9c",
+     "name": "더레스트마린",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9204b007-a993-46b9-a1fa-30ce62cc9dba",
+     "name": "올드머그",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f9653218-83cd-48b8-8b47-5d2646e3f9bc",
+     "name": "모또",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "12b5848e-8aa7-4ab7-bf7e-1a9daa1b7762",
+     "name": "행커",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a1e0df38-b124-47fc-b23e-9ed0dd277709",
+     "name": "워킹홀리데이 해운대",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8f480afc-0679-483b-bb45-443715a9b834",
+     "name": "브랜드하이커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c55878ca-310b-4764-98c6-381c9153b31a",
+     "name": "블랙업커피 해운대",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ae664b54-f60f-419e-b65d-eac5063fd341",
+     "name": "리러브",
+     "count": 1,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "7098059e-a878-4afa-90a1-4fd695aac110",
+     "name": "아월스커피",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "51fd2a67-3626-4e53-aed2-4c5d02ee7e65",
+     "name": "뜨두",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "jeonju",
+   "label": "전주",
+   "slug": "places-cafes--jeonju",
+   "total": 6,
+   "counts": {
+    "디저트": 6,
+    "콘센트": 0,
+    "좌석|자리": 2,
+    "조용|소음": 4,
+    "혼밥|혼자": 2,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 1,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 1,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 4
+   },
+   "places": [
+    {
+     "id": "56c7655b-48fc-49dd-ae5c-e566ad0423e1",
+     "name": "평화와평화",
+     "count": 3,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "4d29b042-feda-4593-bdcf-3704a4caa48b",
+     "name": "카페 이르리",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "617cae51-48b9-43ce-8248-3c03b6597249",
+     "name": "전망 (카페)",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "78f367fc-4181-4cec-9865-a2e09610f8e2",
+     "name": "카페 온더힐",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "88487b27-8924-4a40-88d4-4f3a338792af",
+     "name": "차경",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "021661ec-a8a6-42b1-ad46-7f5adad7f553",
+     "name": "시화 커피 하우스",
+     "count": 2,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "98fcbadf-ed93-4880-b7b9-e03a0e899f12",
+     "name": "라스트위크",
+     "count": 2,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "42fb193b-b5d4-46a1-bd97-1cbf5c298bbf",
+     "name": "삼천빌리지",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "5b59fd5e-2f9e-4f59-b6f1-5f08799145f6",
+     "name": "카페달곰",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "57448a7f-c4c0-446f-8def-c5bc65da2013",
+     "name": "카페 차미라미",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "82e4d072-df74-47cb-964f-1b238fbaaa86",
+     "name": "외할머니솜씨",
+     "count": 1,
+     "topics": [
+      "디저트",
+      "좌석|자리",
+      "주차"
+     ]
+    },
+    {
+     "id": "5d828259-7c3f-4ee8-80d4-2bee8391f616",
+     "name": "맘앤타르트 전주한옥마을본점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "73c52500-fe77-419c-9b08-14c619dc1090",
+     "name": "포랩스커피컴퍼니 신시가지효자점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "67d996fd-4df2-4b5c-83e6-37898914ee9e",
+     "name": "광커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "02c08b47-3755-4882-9606-3814275ecae3",
+     "name": "너의고양이",
+     "count": 1,
+     "topics": [
+      "조용|소음",
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "3f7fa37d-dcbf-434e-bafc-ce07a9919015",
+     "name": "산수로",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "04238b01-dff8-4984-81db-ddcb598eedc7",
+     "name": "마래당",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "4a028753-dcd7-4c2a-a715-a9db518e9645",
+     "name": "카페 전망",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1edec4c1-91cd-43ab-a864-a8d07c23d216",
+     "name": "더마시랑게",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d0f9ebc2-6af3-474d-a2d8-8b949a48a1a6",
+     "name": "카페 노트릭 (Notrick)",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3a615d11-6779-44bf-a853-b14982d0893c",
+     "name": "팁탭 (Tip Tap)",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "57097d5c-b951-436b-8363-a9f12f30737f",
+     "name": "와나카",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "62d9ec6c-7cf5-46e0-a624-13312eccec2f",
+     "name": "위드스페이스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d66809dc-4f44-4cbe-abda-2258eb63e92a",
+     "name": "슬록",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e2c32099-fbb7-4d29-b8dc-1730fb2bec62",
+     "name": "수목원 카페 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d0fa2221-221c-4367-ab80-3e07cf6c4a92",
+     "name": "꼬지따뽕",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "39dbcd2f-5e8c-49de-9f5e-0cbf10467ad1",
+     "name": "팀버앤타임",
+     "count": 1,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "30107c2a-b935-40c6-a3a8-cbc2165d8d88",
+     "name": "물빛정원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1505ff12-f375-41ed-88a5-c6067406f963",
+     "name": "라도커피",
+     "count": 1,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "8186a160-79fc-4ba3-87c3-5b3e554d4f93",
+     "name": "포랩스커피컴퍼니",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "84f182d9-2a83-4c70-9cc3-d1b509476af9",
+     "name": "밀의온도",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "020705ba-2e53-4cd9-9447-3554e8878e20",
+     "name": "키노앤코",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0bfcc902-f4d2-4146-8f30-f6ae8f61bb5b",
+     "name": "디오니카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0eee6a16-17d2-4ec5-ab90-3d76e89c1fb0",
+     "name": "카페1938",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e06508cc-51f6-43c0-a230-b126a49ba672",
+     "name": "넛지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6a65428c-8985-4411-b2ed-8c0dc896a887",
+     "name": "프랭크커핀바 효자점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cf3b871c-2b65-41ef-96f8-a542a49426b0",
+     "name": "누스카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c6549022-c71d-4639-9825-290389a3af35",
+     "name": "콜터",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e5f3f653-300b-45e9-8387-0e8177f237c2",
+     "name": "누에그",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "573dddc8-b118-444c-90cd-c7cb4636d4bb",
+     "name": "카프카(KAFKA)",
+     "count": 1,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "e98c70a0-58f5-4783-9f46-31953e08d7c6",
+     "name": "광커피로스터리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4c9e6060-f481-4216-baec-0303a1e819fb",
+     "name": "플랫메이트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8dfa98c9-814f-43d1-b08e-470345822ef7",
+     "name": "전주한옥마을카페 전망",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fdf3eb36-3f52-436b-8d3f-f02265c597fd",
+     "name": "모우트커피",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "7444c955-8320-4318-98ea-aab1a8ad5812",
+     "name": "피그말리온",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "jeju",
+   "label": "제주",
+   "slug": "places-cafes--jeju",
+   "total": 6,
+   "counts": {
+    "디저트": 6,
+    "콘센트": 0,
+    "좌석|자리": 3,
+    "조용|소음": 3,
+    "혼밥|혼자": 1,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 1,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 1
+   },
+   "places": [
+    {
+     "id": "e3717726-d5f2-400b-bd8e-77cdd529284a",
+     "name": "커피 템플",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "6ae5695e-d3ad-467e-91dd-793036868a35",
+     "name": "모알보알",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "3b1219cb-409a-4287-9e8e-971afb4201c4",
+     "name": "카페 델문도",
+     "count": 2,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "d6b4d426-2768-42ff-9a89-035fb4f11e36",
+     "name": "원앤온리",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "7e0cfed2-d1b3-4a40-b844-e5a7d685ac70",
+     "name": "제주당",
+     "count": 2,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "1cd4c6f6-43e6-4d53-af62-ac03222aced6",
+     "name": "카페 레이어드 제주점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "20308da5-e27c-4e09-af75-680a1d859135",
+     "name": "카페 숑",
+     "count": 1,
+     "topics": [
+      "좌석|자리"
+     ]
+    },
+    {
+     "id": "fdb75905-1e30-4afa-a81e-0f247698cffb",
+     "name": "사일리커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "933bc7d8-ac08-4dae-93dd-82035a230cdf",
+     "name": "서귀피안 베이커리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0509a8d9-455f-4dab-b880-ee4f294123d2",
+     "name": "더 클리프",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "52e6d9bc-8223-41dc-a8f1-2cd409c1d5bc",
+     "name": "허니문하우스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "10e27943-f895-406e-97be-e5e47088a971",
+     "name": "나우카페 제주",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "85c81582-fdd5-4d24-8bb8-e022aa31b1b3",
+     "name": "애월 빵 공장 앤 카페 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0e621e91-48d4-41e4-bf4e-7f03226d5450",
+     "name": "애월당 애월 제과 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ef030e72-1273-4e68-afe2-b92ff96b8895",
+     "name": "살롱 드 라방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f803cbc8-fa88-4332-ae41-d71a6ca83d67",
+     "name": "레이지 펌프",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b0998a29-1d85-4cdb-bce9-c222a4c082d3",
+     "name": "스타벅스 더제주송당파크R점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "616d681e-624d-44b7-a90d-03b91ab4a4a3",
+     "name": "빠빠라기",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "381120c4-6920-473f-a9cf-f3572439d2bb",
+     "name": "블루보틀 제주카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e8ab6e28-6ee0-4f64-902d-4321fdce9fae",
+     "name": "우무 UMU",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c79223bb-2d95-45bb-a0c3-6061687b9ed6",
+     "name": "오설록 티 뮤지엄",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "35fee139-c5a9-4fe6-a082-6db9ab2d50bf",
+     "name": "팀블로우",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1569082e-dcd5-4da6-9df1-cf82773850cc",
+     "name": "마마롱",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "50ed8fe5-52de-4817-9c31-02cebe302e42",
+     "name": "마노앤디또",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "10eb350c-a51b-41ee-961c-77756cc53061",
+     "name": "컴포트브라운",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ad9dc5f6-be5d-43b9-a524-a25dd3d5db11",
+     "name": "해일리카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "09032e8a-52cc-4493-9a7e-996800fd0dc6",
+     "name": "귤꽃다락",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2719559d-d26d-431a-a42b-44e35e53a9e6",
+     "name": "인스밀",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "ebee71f9-7392-49a2-809f-faf2b4f3ce36",
+     "name": "카페진정성 종점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "7e665f98-0487-43d6-b69e-05688e81b562",
+     "name": "프릳츠커피 제주",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7207f016-38d5-4eb3-9d73-93f463b11a5d",
+     "name": "야원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8d0d5f4b-4ef8-4b2c-b543-ffd2bd57c820",
+     "name": "레코드콘스트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1e7e70d5-dbab-4898-be08-6bd28d2b05bf",
+     "name": "비밀역",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e07c1659-d51e-44ed-8236-e0fc0c8dc75f",
+     "name": "노을리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "12921eb0-505c-4586-b81a-3aacf28f48c7",
+     "name": "중문별장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6dbd66cc-a05e-44b9-b8d5-cf7d251c2546",
+     "name": "오른",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "86873dea-d009-408c-aaaf-4884275ca48d",
+     "name": "앨범 외도",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e41301a5-141a-46ef-b6d0-5b230952f1ee",
+     "name": "포레스트 정방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1b043372-a257-41eb-872a-5a371d5facc1",
+     "name": "하라케케",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "712c9dc8-5fd1-4ab4-b8ea-b4f400354c7b",
+     "name": "제주 카페 더라이트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e2a9a7e8-7312-49c5-9bb9-df1115404e12",
+     "name": "웃뜨리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "01201b6a-c3c9-4273-b82d-8922a2690291",
+     "name": "오아시스 가든 제주",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e48e35b3-7dc4-4887-a7ee-ab34b1944ef8",
+     "name": "상향평준화",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "cafes",
+   "region": "gg-suwon",
+   "label": "수원",
+   "slug": "places-cafes--gg-suwon",
+   "total": 6,
+   "counts": {
+    "디저트": 5,
+    "콘센트": 0,
+    "좌석|자리": 1,
+    "조용|소음": 2,
+    "혼밥|혼자": 2,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 0,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 2
+   },
+   "places": [
+    {
+     "id": "c4871ea3-a2ea-4fc9-b227-404c310fed87",
+     "name": "헤올커피로스터즈",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "4d29e675-fd27-46fc-bfcd-8584b70a81fa",
+     "name": "도나스데이 본점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "608139bb-79a6-49f5-8822-3e2deeddf88f",
+     "name": "루아즈 블랑제리",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "d565225c-f5e4-4335-b0ce-f82d08bff5ad",
+     "name": "카페인포커스",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "bf1d340e-d725-47cc-8e19-8d7e7ee0c9a0",
+     "name": "카페디아즈",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "05ca60c3-28b3-4dd6-aa94-a56192ee740d",
+     "name": "카페메이븐",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "77fcf0d8-0f77-4506-a525-ae6f43a3ab51",
+     "name": "라 서우 콘테",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8e4cf0ba-0af1-4385-9117-653fceb39fd4",
+     "name": "아레",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "aa08c820-4cfc-4591-851a-e7d9b51c7425",
+     "name": "양과자점 코안도르",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "0c2a9c26-aec9-47df-ac8a-d759a3b69da9",
+     "name": "밀실",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "514c3d99-ef8e-4162-9103-1c7c88b7ec06",
+     "name": "널어스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c808b550-a0c8-41ca-bf33-312360773e91",
+     "name": "해피투밋츄",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0235024f-7550-44ac-91b9-808e6dd4dc3d",
+     "name": "버터랏츠",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "63842ab5-efc2-42d3-a84e-28e8b638596a",
+     "name": "감성커피 수원시청점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a5d2b899-8bdd-4f3e-a9fd-19f5e7f14f1b",
+     "name": "카페인더뷰",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c0e35ff3-46c1-45be-8394-db1c4e7dcf5b",
+     "name": "카페막시",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "39e2a63d-2e95-48f6-8252-1901803d25de",
+     "name": "카페 데이지원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "70056d6b-061b-4601-9fc5-a90c19a04982",
+     "name": "정지영 커피로스터즈",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3987b65c-a6c0-4594-a9c6-ca0394b9ba1e",
+     "name": "킵댓 로스터리 행궁동",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5e1df3ce-784b-4eba-8b79-8715c3a5b058",
+     "name": "경안당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "da1dd62c-bdaa-4a90-ba21-cf5a7a178249",
+     "name": "본지르르",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "bbe3dd5d-e478-4b1e-8c2b-b25eb2bbc293",
+     "name": "프랭크커핀바",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ec6dcaf2-9f38-42a5-ba7c-99b5e9aa1bae",
+     "name": "르디투어 광교",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2a6b96fd-b554-445b-a765-5e8ac4e01227",
+     "name": "세상의 모든 아침 광교점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "bea267f1-99da-40b1-b523-8a7f01cc9d43",
+     "name": "이학순베이커리 수원점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3c5b1c71-cbd4-4c7c-925c-644ba8e01883",
+     "name": "모로커피",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d5bd4191-d7ac-460a-b20d-1cb31ef899d5",
+     "name": "챈스 온 썸원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "af620b59-cc50-459a-8442-cb20082fd5b2",
+     "name": "백금당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8c19e133-52b2-4fe2-b47a-86f0b5759660",
+     "name": "YMMD",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "298453bb-8cb2-47ac-95cc-c66c06e1dae1",
+     "name": "카페도화 행궁본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "67648266-20cf-4d69-b5a5-1d7d140dd1eb",
+     "name": "일상엔베이커리카페",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dcca49ae-138e-46cb-90a0-ee06c8163525",
+     "name": "Butter&Chu 버터앤츄",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b086a59c-5aab-4352-a703-f620b579c87d",
+     "name": "바이닐 스타필드 수원점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "888f1d32-b880-4659-966a-05bafd924616",
+     "name": "정지영커피로스터즈 스타필드수원점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e549a9d7-1bb9-4d5b-80e3-d238cbe74c5e",
+     "name": "룹 디저트하우스",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "18125041-cad1-4bc2-baeb-3f2460767a00",
+     "name": "카페메이븐 광교",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "12b89e99-c51c-44ca-a431-a688f2e32cc7",
+     "name": "콜링우드",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "56be6d2d-edd8-4c49-940f-96a3f4e7f08c",
+     "name": "카페 스퀘어드",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "73101632-2d4d-4749-99ac-a9cb972621aa",
+     "name": "카페메이븐 행궁동본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b7af426c-c816-4815-a2f9-2a329fafbe10",
+     "name": "런던 수원 인계점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0c8506d0-78fa-4153-9c46-9ba82f2cd3cd",
+     "name": "하얀풍차제과점 망포역점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e20b351b-6bfa-42e8-810a-bd3b38ea987d",
+     "name": "쿠루루 커피 워크룸",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1fee5afd-d16e-413d-a5a2-b04858444fd1",
+     "name": "오렌지베이글",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "4aa6518a-0526-48d9-ba57-0a05da80133c",
+     "name": "카페 텀어스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d5e1acbe-db5a-479f-9183-00c3b1ca528f",
+     "name": "일상엔",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e8dc19d4-e7d7-4842-8b5c-99bd0dd169af",
+     "name": "카페 하이라이트 수원본점",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "seoul-jung",
+   "label": "을지로",
+   "slug": "places-dining--seoul-jung",
+   "total": 6,
+   "counts": {
+    "디저트": 0,
+    "콘센트": 0,
+    "좌석|자리": 2,
+    "조용|소음": 1,
+    "혼밥|혼자": 2,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 2,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 0
+   },
+   "places": [
+    {
+     "id": "3523da93-25d7-4e3d-964a-9c49d92ac2c9",
+     "name": "우래옥",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "90a23c1f-5ea2-42a9-ac99-d991ccf9ade4",
+     "name": "조선옥",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "26e6118b-d21c-4142-9370-746d6088a6f6",
+     "name": "을지다락",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "eee19e9b-d2df-49e4-ba7e-ab99886a539d",
+     "name": "진작",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "c5a8c20c-b572-42aa-8d17-38d85faf7562",
+     "name": "동원집",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "109cb929-8658-433f-a431-52eea3f8ec2c",
+     "name": "산수갑산",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "581b0c24-5d6e-42c6-9e1b-5b156a3c3716",
+     "name": "남포면옥",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "cc8f7d61-ab01-44b8-a549-6f5b9b1b0ec3",
+     "name": "산청숯불가든 을지로점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "853db61d-9e9d-4152-baae-8351dc30026f",
+     "name": "을지로 양대장",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "f8f048f9-bbf0-4b27-bdaa-910af661f4bc",
+     "name": "떼르세로 코스테스",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "0148fc89-de4f-41c2-9e80-9f95b242b507",
+     "name": "만선호프",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "7d92a6a3-130c-4f4d-8c85-2bff79bde9f4",
+     "name": "을지로노가리골목",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "0ba97244-72c1-4817-baef-ce01d2b2642c",
+     "name": "올디스타코 을지로3가",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "25e13b0f-ea3d-4745-8b4b-d294daed14ec",
+     "name": "을지면옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "99b4659b-6cc4-4e26-8f02-692321701cc7",
+     "name": "진고개",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6352181e-9d41-45d2-9cf9-2026202cb5ce",
+     "name": "대동옥 을지로본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d38252c0-6a91-486e-9fd9-4663f3592f9a",
+     "name": "동경우동",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "22915c9b-41e4-44c6-b825-6ae5fe09beaf",
+     "name": "무교동북어국집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "eebfdfb8-e763-4199-80ed-fa18650e26e5",
+     "name": "새벽집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "87c9fc69-de4e-4225-a352-e1690c548fe7",
+     "name": "20 어클락 모먼트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0095d015-9130-4e07-9d48-3010ccab60b1",
+     "name": "미드나잇트윈즈",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b84a9262-ace6-44de-bfef-8e37ab688f46",
+     "name": "을지오비베어",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "182fedbf-f835-4a94-b851-dace5cfa663c",
+     "name": "제주은희네해장국 을지로4가점",
+     "count": 1,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "7cb9175e-f62e-4e38-b23c-a4f5f8aab271",
+     "name": "서울초밥",
+     "count": 1,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "c90f3dd1-75e5-4219-a028-aeea0a9d81a7",
+     "name": "친샤오샹",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2bcd0ce3-0c8a-41d2-aff9-94174de18acf",
+     "name": "유가",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ffd08253-148b-4545-adc6-6c94dcc4b49e",
+     "name": "청와옥 을지로3가직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8b2d7630-4666-4288-bf08-5dd6701e3561",
+     "name": "사랑방칼국수",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a1d7aa6b-f73a-4995-b6c8-22d7cbfd3fe7",
+     "name": "을지 장만옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "27ecadd6-0d9c-4177-a6ee-54ca675db74c",
+     "name": "OB베어",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c5723f92-185a-48be-b932-0f327f6c58c6",
+     "name": "테이블링",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c8823333-6264-4e14-a59e-d2941f61cf07",
+     "name": "캐치테이블",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "37b8c915-b469-465f-8ca1-a5480a82423b",
+     "name": "삼미정",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e2df8718-7f3f-4899-ab13-c23f204a5c48",
+     "name": "어사랑",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2b04e0f4-9232-4284-8af4-0da6e599cf2f",
+     "name": "안동장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "90a5174b-4c6a-436e-b17a-e2d98179fb49",
+     "name": "전주집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cd1e7ba1-382f-4360-8e28-07e06a8af6d5",
+     "name": "을지상회",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c160503f-9443-4f37-ab9d-5685e6154032",
+     "name": "더랜치브루잉",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "92640570-0efa-4361-b2ab-809294f52a00",
+     "name": "고봉당 을지로점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c7540f9b-89e8-4125-995b-063a6ba8bcbf",
+     "name": "더 시옷",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3a347cac-a209-403a-b79b-11e5c3595b44",
+     "name": "솥내음 명동을지로점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "db7cb630-4e77-41b9-8599-9c103158f273",
+     "name": "을지로 헤이지니",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "703c3a0e-611d-47ec-866d-10a955f39cb6",
+     "name": "을지하옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d2c43818-fe9a-401a-be08-0b1efc5e1637",
+     "name": "어나더레벨",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6bfeddda-4f17-4cb8-9b21-7ea1888cf727",
+     "name": "산청숯불가든 을지로 2호점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7586c016-74de-4f8a-b275-a16050e212f1",
+     "name": "우기식당 바다",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "45244de6-772b-4e15-a1c1-78f42411c100",
+     "name": "오장동 흥남집 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "502d1b5b-c299-4444-ad52-27cba85cc859",
+     "name": "대동옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4d403c04-6184-4afd-a454-530d51843e52",
+     "name": "을지삼교비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3684c54d-b1c7-4c40-85af-912ac1ec9b4f",
+     "name": "을지타이",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "09f8262b-a07d-4885-bf2a-c0eebedfaa4c",
+     "name": "을지로 와타루",
+     "count": 1,
+     "topics": [
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "77c0702d-a9b2-4467-a480-eb2c998c70a2",
+     "name": "청기와타운 을지로점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e54d7835-b498-43b2-9aff-a2b1aeb70df6",
+     "name": "숙성도 을지로점",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "seoul-gangnam",
+   "label": "강남",
+   "slug": "places-dining--seoul-gangnam",
+   "total": 6,
+   "counts": {
+    "디저트": 0,
+    "콘센트": 0,
+    "좌석|자리": 1,
+    "조용|소음": 0,
+    "혼밥|혼자": 5,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 3,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 2
+   },
+   "places": [
+    {
+     "id": "1bfe6649-31c0-4aed-bc7c-105517000d30",
+     "name": "을지다락 강남",
+     "count": 2,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "d832334c-40b4-49bc-a089-1c37c1e1d7a8",
+     "name": "1992 덮밥&짜글이 강남본점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "b2892a37-53cd-4888-a196-db8e8da47f0a",
+     "name": "60년전통신촌황소곱창 강남역직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0f939b77-cae2-4b6e-81e3-57cd7ba33b68",
+     "name": "태양곱창 신논현점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "f447cf2e-ebfa-4541-b839-c86a7c0d6cb4",
+     "name": "육전식당 4호점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8276eb38-c9ac-46c8-abee-48738a1eed75",
+     "name": "삼원가든",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "735602d8-3302-4d6f-83c9-24ae1ee64632",
+     "name": "메이플트리하우스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b4dd58bd-c138-4fd3-aaa8-fbfcfea41b89",
+     "name": "농민백암순대 강남직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5ab0e52d-5f3b-4450-abfd-880172f0132e",
+     "name": "강남진해장",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "b4734fe4-ad61-4992-b3c8-f58723074b6f",
+     "name": "강남교자",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5fc12176-ba79-439b-bb47-8c593b7c779d",
+     "name": "홍명",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1709a995-7fc4-4d16-a412-62b2a2bc0472",
+     "name": "중화객잔수 강남점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "42f3c32f-c981-4cfd-bf0f-95f767c64881",
+     "name": "스시이찌 선릉점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7774d992-6115-4f72-aaeb-0fc757ff4d04",
+     "name": "스시마이우 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3846f5c3-2c79-48d7-9b0a-31919433346c",
+     "name": "갓덴스시 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e80f66c9-f130-4854-949e-a71df78c8853",
+     "name": "대진도원참치 강남역점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cfaa30fc-b9b6-4aa7-bc29-ace0c4dd4d13",
+     "name": "무한미니훠궈&볶음요리",
+     "count": 1,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "85b3c9e6-6753-4e6e-901b-c4e5400fe7e4",
+     "name": "반포김치찌개",
+     "count": 1,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "097b0b6b-798f-4dbd-ae71-60becce8832d",
+     "name": "토끼정 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ae838c4c-8176-4f37-a3b3-354267d05490",
+     "name": "브리비트 강남역",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2a516a4a-54bc-4161-9ac5-1d2e1aa0d530",
+     "name": "땀땀 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4c5491bc-328e-44a3-8daf-d68fdd3371b2",
+     "name": "동어동락 삼성본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2919c550-4d96-425e-b056-99a3621bbd30",
+     "name": "농민백암순대 (강남역)",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7304d3d6-4106-42ac-a7f6-5922803ffaf5",
+     "name": "전설의 우대갈비 강남",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "142581c5-853c-46ec-9f26-bd58e1ce3574",
+     "name": "진주곱창 강남역본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "07eff7d8-624d-4c75-bf00-c9d19a52741e",
+     "name": "도치피자 강남",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5aef9feb-9a2e-4118-8abe-81fd3eeac56f",
+     "name": "오제제 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d43680e6-0d02-4fa0-b89b-0b81323cb9f0",
+     "name": "멘노아지 강남본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "df82d9a1-aa60-46ac-a863-4b35e213869f",
+     "name": "정희 강남역점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6d376e41-8f1b-4830-a200-08fb7b6d3b9b",
+     "name": "오레노라멘 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cea5c017-73a9-4f90-9210-910dd78199a3",
+     "name": "모아 강남",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e249e186-889d-49ed-9e45-01168401c6dd",
+     "name": "꿉당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0ff5e5ff-8384-47fa-8042-4935aa41c702",
+     "name": "밍글스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "393e1100-3e82-4a11-ae0a-0b05df14fe6d",
+     "name": "무월식탁 강남점",
+     "count": 1,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "7c3a29d9-5680-4c9e-a78a-29b65813233a",
+     "name": "치솟 역삼본점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "acaeae2d-c57a-4dcf-b9ab-62e40f38034c",
+     "name": "동화고옥 The ROOM 강남점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "ae7fc954-5569-4c00-8828-63d6709e8c78",
+     "name": "일품 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7ba77858-562a-463f-9ecc-2ac17f81c2e9",
+     "name": "강남 82올리언즈",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d72517a0-9a74-4b27-a2be-13cc06b5c584",
+     "name": "마노디셰프 강남점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "0e4bb913-9f92-4021-ae09-3779d4f61546",
+     "name": "이태리국시 도산",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5694aeea-84c2-45cf-8fb0-e8a39147ac87",
+     "name": "마초쉐프 강남본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7957b64b-54be-4a5a-a051-5dce1a4a5766",
+     "name": "무탄 코엑스점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "19c6891a-89ad-4698-9e44-e2940759166f",
+     "name": "마노디셰프 삼성점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fa4892a6-850a-447b-8e29-060f9e662c0e",
+     "name": "골드피쉬 딤섬퀴진",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "85222d74-a01f-432e-9587-477cb88085ad",
+     "name": "미쓰양꼬치",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cc2caf00-6f48-45d8-ac8d-4cb002a47c62",
+     "name": "숨스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0acf947c-8142-40e6-a311-454143d3c8fd",
+     "name": "온리고앤코 신사동",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e3125d18-8d53-43ae-9222-5deca4e5e423",
+     "name": "쿠히치 압구정점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "88bbd4e9-e1a7-4b97-8e30-b17ea023ca90",
+     "name": "솔트랑 스테이크 삼성",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5cf796e0-4850-4658-9f52-18a46e154955",
+     "name": "고깃집열",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ce8dd178-eeb1-4e38-a68c-8251de99ae8e",
+     "name": "일편등심",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "baec580c-d467-4728-9295-e7dc7bb11eea",
+     "name": "유니네 고깃간",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "af449df8-7068-4341-b7cc-4ddbfbf92cfb",
+     "name": "뱅뱅막국수",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "afc6132e-f903-4e28-8747-d0420802f281",
+     "name": "담원순대 강남직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "663a6330-26bc-4370-9a66-27cd2b77779a",
+     "name": "민성옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5740ae70-b70f-4d62-8fe6-a89bdf39c340",
+     "name": "더미뇽서울",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7fb647aa-35e8-497a-8a40-335050476dd1",
+     "name": "치폴레 강남점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fb2f6e8c-aa24-4065-89f0-9764aade42f3",
+     "name": "오봉집 강남역점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "beed3b66-1dea-4641-b544-f376a77bcfa3",
+     "name": "카츠이음",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8c15088d-14e1-4469-bd32-ea9eaffec811",
+     "name": "포인비에트",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "seoul-mapo",
+   "label": "마포",
+   "slug": "places-dining--seoul-mapo",
+   "total": 6,
+   "counts": {
+    "디저트": 1,
+    "콘센트": 0,
+    "좌석|자리": 2,
+    "조용|소음": 1,
+    "혼밥|혼자": 3,
+    "1인분|일인분": 1,
+    "웨이팅|대기": 2,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 1,
+    "주차": 2
+   },
+   "places": [
+    {
+     "id": "aee80b5f-d4c3-462a-8f27-d96c44330a6e",
+     "name": "모연 마포본점",
+     "count": 2,
+     "topics": [
+      "좌석|자리",
+      "조용|소음"
+     ]
+    },
+    {
+     "id": "5725dec1-206a-40d2-a2d7-db583ffa5619",
+     "name": "규도 공덕본점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "1c8e7e28-ba57-433f-a6fc-33005bf94919",
+     "name": "마포양지설렁탕",
+     "count": 2,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "da6288a5-940d-401f-8819-99147834d2b3",
+     "name": "마포옥",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "0bb8e362-5d0f-4fd0-a368-5298a3d2a1df",
+     "name": "굴다리식당",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "61461728-f43f-48ea-9d1d-78ae652d277c",
+     "name": "을밀대 (마포본점)",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "af51b51c-206e-4fa6-b4e8-e26b95b321a5",
+     "name": "공덕 족발골목",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "298da71b-667f-49f8-b671-22b173695648",
+     "name": "일등식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6d30323a-70b3-4ca4-9dbe-f86977cdd3ff",
+     "name": "제주은희네해장국",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5e4d4609-d6ce-4e06-a2a9-2449620693a8",
+     "name": "명태공 성산본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3e3d471f-70c4-426b-86bd-743c96146ef0",
+     "name": "당가원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "548e1e3a-8528-4283-b288-e64331467ce3",
+     "name": "두껍삼 마포직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e66f460e-d45a-49a0-a393-37b4c2988c65",
+     "name": "마포진짜원조최대포 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1f9a1236-860a-4334-946f-f8207277de0f",
+     "name": "마포갈매기 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b004b836-439a-4038-ad38-c40b26ccae69",
+     "name": "미미램양꼬치",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "141215c6-e426-48a6-887b-9f121ae997b7",
+     "name": "빈브라더스 커피하우스 서울",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "e150e5ed-3ee7-4ae1-ac33-40f7053e1354",
+     "name": "황금콩밭",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d722865b-d891-4446-84b2-59d0aec3dd9e",
+     "name": "원조 조박집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dd0a0a15-4879-4689-81c4-2484beb35d8e",
+     "name": "고도식 마포점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f89b24e6-109a-4750-8581-10a9ccdbbc7e",
+     "name": "장수갈매기",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4646c9f0-d90c-46f7-9fb8-d1341a5cdaa7",
+     "name": "현래장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "958edfb5-5eab-4444-82bf-3faec453f987",
+     "name": "마포유가궁중족발",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4e6a6b41-9a4b-4551-a0a1-0346ec8e54d3",
+     "name": "마포원조떡볶이",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ecf0c9ed-6476-4be2-bceb-b08d75501771",
+     "name": "역전회관 마포본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d68caeb1-f1ee-4071-9a66-267464582ad8",
+     "name": "진미식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a55563e7-e9ec-4938-9764-e364d08322e6",
+     "name": "망원시장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4e9b7a28-dd6f-4870-bfb2-d54becce9dd0",
+     "name": "우이락 망원본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7bc985ba-e28b-448c-ab25-79c2cf8d5dd5",
+     "name": "월화식당",
+     "count": 1,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "845fc06c-000e-47b8-b1c4-caa35e6ef3fa",
+     "name": "고기꾼김춘배 공덕직영점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "fb6e9b10-57c2-4cae-a0d4-168dff33533b",
+     "name": "김숙성 마포역점",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "f80494c8-453c-4f4a-8bc4-8e5771beb3ba",
+     "name": "마포옥 한우양지설렁탕",
+     "count": 1,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "76e63ce3-a3f8-4b41-b384-5d334a6f9cae",
+     "name": "옥동식 서교점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b2cf1d12-0395-41fd-bdd4-005b6b3d684a",
+     "name": "도깨비집 홍대",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b575f736-a521-458a-b6ed-25c81f6989b1",
+     "name": "만로 홍대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ff03dc0b-148f-4138-8964-e69852831511",
+     "name": "리파인 망원",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "00404b93-7da6-4511-a92f-477b264432b1",
+     "name": "산장물갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3e332f0d-04d4-491b-a7a6-dd76580d5e1b",
+     "name": "이태원사랑채 합정점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4f77224c-75ce-4bc7-b955-cfbb4cc61049",
+     "name": "대패상회",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9383f1d5-151c-40a8-881a-a76ba2a1ca01",
+     "name": "호계 합정본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7e0edc7b-fd35-4c1a-921b-135a687b4bf3",
+     "name": "오쭈꾸미 홍대본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d2af64a8-d676-497c-a398-44de883b1f99",
+     "name": "벽돌포차 홍대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3b5cd4c2-9ab3-47b5-b7a2-168ba45d2237",
+     "name": "우물집 홍대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "68272272-365e-42e7-a62a-45d26cc53965",
+     "name": "월화식당 마포본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "faf243bf-5cc9-4817-a72a-682b2256a78a",
+     "name": "진대감 마포점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f37f404d-103d-4486-8441-2ee86ef3482b",
+     "name": "상수김치삼겹살",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "busan-haeundae",
+   "label": "해운대",
+   "slug": "places-dining--busan-haeundae",
+   "total": 6,
+   "counts": {
+    "디저트": 1,
+    "콘센트": 0,
+    "좌석|자리": 4,
+    "조용|소음": 0,
+    "혼밥|혼자": 3,
+    "1인분|일인분": 1,
+    "웨이팅|대기": 5,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 1,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 2,
+    "주차": 1
+   },
+   "places": [
+    {
+     "id": "fe013a02-02df-4cf7-bca4-c73df84d82ce",
+     "name": "금수복국 해운대본점",
+     "count": 4,
+     "topics": [
+      "주차"
+     ]
+    },
+    {
+     "id": "d6d36c56-f10f-4279-aeea-c2a335e969c0",
+     "name": "해운대암소갈비집",
+     "count": 4,
+     "topics": [
+      "좌석|자리",
+      "1인분|일인분",
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "979b3bab-7a4e-4fa8-8fe1-227c134001f2",
+     "name": "해성막창집 (본점)",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "8db61cbe-f94b-4e6b-8595-34cde4998605",
+     "name": "나가하마만게츠",
+     "count": 3,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "388faf8e-e7dd-44c8-8575-cd85c7d11e46",
+     "name": "밀양순대돼지국밥",
+     "count": 2,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "9083373a-2538-4e85-8608-5534da2030b2",
+     "name": "해운대가야밀면",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "fdf74277-9aaf-465c-ab7d-c802f6db1fdf",
+     "name": "해운대기와집대구탕",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "ad78f9aa-0e5e-4ac0-96d2-db5773d02e68",
+     "name": "해목 해운대점",
+     "count": 2,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "0433f598-76fa-4419-9e96-88f34d48aa37",
+     "name": "상국이네",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "e1e50061-173b-4b20-b54a-6e0527426381",
+     "name": "이씨할매횟집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "08c8bc9c-0011-4e1d-8837-9660230def5b",
+     "name": "동백섬횟집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "18f4c3df-ac04-4298-a879-3326aa06202c",
+     "name": "달인막창",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "85aa7c2b-4c50-4cfb-aadf-457f4c8d4049",
+     "name": "속씨원한 대구탕 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "178618f1-f1b7-4f2c-8580-ea3798f9a013",
+     "name": "핑거스앤챗",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a1e77d2a-39d8-4316-bc17-9edb4acccc40",
+     "name": "한다솥 해운대점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a1e0df38-b124-47fc-b23e-9ed0dd277709",
+     "name": "워킹홀리데이 해운대",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8c9b8728-058d-4ffa-b441-a86bb400c9ed",
+     "name": "OPS 해운대점",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "637313ea-866e-4b66-a223-0d2a8bbb993f",
+     "name": "거대갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e39818d3-c4a6-4cf7-9ee4-0fa6faddc570",
+     "name": "해목",
+     "count": 1,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "df1d03ee-f76b-4a98-a67d-0c23ed9f385d",
+     "name": "오복돼지국밥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a071aefd-563c-4253-a7f2-478a05bea46f",
+     "name": "류센소 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c438d816-fb26-4776-b9ce-d091483df468",
+     "name": "스미스씨네농장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d952b0c9-30fa-462f-b21d-467d64820c09",
+     "name": "우나쥬",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "59c8509b-2d1c-4ddf-ac3d-178e1cbee718",
+     "name": "원조안동갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "00ec93a4-86af-48af-bcf6-5d81ff5f4d40",
+     "name": "듀플릿 부산 해운대 해리단길점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a4d0bc0f-c15b-40a8-9800-40b48c64864c",
+     "name": "달콤부엌",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9d1a5bbf-e65c-46fb-a185-54cc757e66d3",
+     "name": "고메스퀘어 해운대벡스코점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8b8ce06c-5050-40bb-bef1-7d9f46982cba",
+     "name": "디어벨류",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "43ee6ab0-0ec8-44a4-8fc3-d31cdbfdb7c4",
+     "name": "오이라",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b8138b61-a35f-4fce-8606-145c11f0fd3b",
+     "name": "부우사안",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c2aa0f73-037a-4d65-9bf4-6408e211f48e",
+     "name": "스시바시쿠",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "89bed438-0c02-492d-9475-6910a756d091",
+     "name": "해운대박선장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0594ad5c-cdae-457c-b334-d2282bba59e8",
+     "name": "팔팔양대창",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "jeonju",
+   "label": "전주",
+   "slug": "places-dining--jeonju",
+   "total": 6,
+   "counts": {
+    "디저트": 0,
+    "콘센트": 0,
+    "좌석|자리": 0,
+    "조용|소음": 1,
+    "혼밥|혼자": 1,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 3,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 2,
+    "주차": 0
+   },
+   "places": [
+    {
+     "id": "afe9b161-4043-4f9a-a178-8678139b8eb2",
+     "name": "한국집",
+     "count": 4,
+     "topics": []
+    },
+    {
+     "id": "d0d74520-9b52-4ab5-8c62-f7a9f4a3917e",
+     "name": "조점례남문피순대",
+     "count": 4,
+     "topics": []
+    },
+    {
+     "id": "4d5d9610-54ba-4f3c-833c-c1b9e7c4602d",
+     "name": "베테랑 칼국수",
+     "count": 4,
+     "topics": []
+    },
+    {
+     "id": "073dea00-60fb-4450-8a42-e5e85a157b09",
+     "name": "삼백집 전주본점",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "9b5120fe-0d2c-4842-8780-fd5e85b60963",
+     "name": "현대옥 (전주본점)",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "ca8ed816-3d9d-424b-8381-16721e27d052",
+     "name": "자매갈비전골",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "c70a1dc2-3397-4e86-a5cf-264b3bc43c59",
+     "name": "가족회관",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "c42447fc-61e8-43be-99f9-53a281e7323e",
+     "name": "현대옥 (남부시장점)",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "a8f7f915-54b9-4381-9efc-e519eb5dbaff",
+     "name": "오원집 본점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "0f9f6e30-f80f-4648-b8b6-6116b1cb3e40",
+     "name": "왱이집",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "1b2f7b72-2ce3-452e-8421-0bd2e6639b71",
+     "name": "또순이네집",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "ac248c37-5bdd-4461-bd57-81275e1c854d",
+     "name": "호남각",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dd3327de-45d5-4124-a55f-3d67eabc9a00",
+     "name": "고궁 전주본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "392fd5ce-b1b3-4961-8511-299c4014c4c0",
+     "name": "전주왱이콩나물국밥전문점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dee626d8-d1ac-482f-afd7-96f7b017542d",
+     "name": "신돈조선별관",
+     "count": 1,
+     "topics": [
+      "맵기|매운"
+     ]
+    },
+    {
+     "id": "b91c2f62-985c-4088-b270-8682bb9f9de6",
+     "name": "솔가숯불갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f976abc4-8ec2-40d0-8b08-548f9a145ba9",
+     "name": "교동석갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "90981205-00e1-4a28-999c-75dfd8f13ee5",
+     "name": "대성동 은행나무가든",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f590555a-aaaa-4598-b5b5-88677a2f1df0",
+     "name": "대보장",
+     "count": 1,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "b0ffa77b-f11a-4f8b-be1d-57907b0875ab",
+     "name": "진미반점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8ceb3c58-5329-4053-808e-3843faa543f2",
+     "name": "다산돼지와낙지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6001aaa9-0036-4d5b-9a4e-d5bac502086d",
+     "name": "한국관",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "efbb4081-0ed3-4ea5-b693-36aac51f9b57",
+     "name": "진미집 (본점)",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0b1d1690-b768-4304-9819-ed4031022bce",
+     "name": "남천마루",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ae71029b-4bc7-4fc8-8f2a-9bd947eb3480",
+     "name": "하숙영 가마솥비빔밥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e82cb1c6-f6d2-47bf-b1c0-c15bd97584bc",
+     "name": "목로국밥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "97b20795-cb84-4085-b5ad-8664c2bac5b8",
+     "name": "온담 전주본점",
+     "count": 1,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "192a07bb-d651-4f6d-8a3f-03d860e9e9c2",
+     "name": "다래정 식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "837f7b3d-640a-4432-be55-9343cab341f2",
+     "name": "풍년제과 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ccfafb5a-d057-451d-822c-5d2fb03d2fac",
+     "name": "남부시장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0ac6cfc8-d821-48b9-b056-37102f8a8e31",
+     "name": "지복점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "58f41b75-4a2a-49f5-8393-a9a3dbe1b94a",
+     "name": "뚱돼지농장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "56c7655b-48fc-49dd-ae5c-e566ad0423e1",
+     "name": "평화와평화",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "08c19fee-13df-4eba-997a-26f05bc76297",
+     "name": "모악산호랭이",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "98ea778e-a854-4a78-ab2a-ef47408bc66a",
+     "name": "온담 덕진 직영점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a4126c42-eca0-40ca-a33e-0d59fd996233",
+     "name": "샤브잇데이",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "020705ba-2e53-4cd9-9447-3554e8878e20",
+     "name": "키노앤코",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "42cdf89c-8b9e-484b-b8fe-dff460f7825e",
+     "name": "CAFE DUMBO",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "29b61fc2-3ebe-4e34-9799-79f87974bd0b",
+     "name": "규카츠정 객리단길 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "101d4f0b-5712-43a3-a66a-386ace7afec6",
+     "name": "다문",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "09c391dc-62c5-47bc-a1ec-d04dc33b48f3",
+     "name": "돼지박사",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9412b19a-a3e5-4d66-9c38-7cd8c609825b",
+     "name": "고인돌똥돼지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "74c9458f-e1c6-49fb-9607-f86c922962f9",
+     "name": "원조소머리곰탕",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cbf815f0-0b31-4e3e-9733-76ca4ad6b6a5",
+     "name": "원조용진집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2d37b773-0573-4e4c-842e-0218885a6b2e",
+     "name": "대파불고기",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dcacc6b5-b025-4f13-9c2e-b97cdd5d67e9",
+     "name": "막걸리골목",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "jeju",
+   "label": "제주",
+   "slug": "places-dining--jeju",
+   "total": 6,
+   "counts": {
+    "디저트": 1,
+    "콘센트": 0,
+    "좌석|자리": 0,
+    "조용|소음": 0,
+    "혼밥|혼자": 2,
+    "1인분|일인분": 2,
+    "웨이팅|대기": 2,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 1,
+    "주차": 0
+   },
+   "places": [
+    {
+     "id": "5a1201ef-dfe9-459f-90db-874efdae78bf",
+     "name": "우진해장국",
+     "count": 2,
+     "topics": [
+      "웨이팅|대기"
+     ]
+    },
+    {
+     "id": "491afba0-47c0-4a17-b409-85d7b501f9ea",
+     "name": "올래국수 본점(연동)",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "76f8a0ed-90a1-4066-9850-9225e8d39cb1",
+     "name": "명진전복",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "046c2dba-2e56-45c1-8fb6-8b0ce7c3c918",
+     "name": "만복흑돼지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b5377f54-51ec-42eb-bc76-c7f23a1bbb7b",
+     "name": "금돈가 애월 해안도로 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2a8dcd65-33cb-4da6-b42c-8574314480dd",
+     "name": "바다풍경정육식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "99c5aa1a-1faf-4b35-9379-7e697c02f8d5",
+     "name": "성심조림 제주공항점",
+     "count": 1,
+     "topics": [
+      "혼밥|혼자"
+     ]
+    },
+    {
+     "id": "d85b3e50-8166-4a74-b4c0-9e165b56994c",
+     "name": "해녀세자매 협재본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "24320ce6-26ff-40b6-a41e-46e87df873dd",
+     "name": "고집돌우럭",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d933992f-e4c3-44d2-93c3-f65fd511b715",
+     "name": "성산바다풍경",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "02995e2e-ed51-4b76-ae41-754b3526732e",
+     "name": "시골못난이투",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "77e9e7a5-b4e0-486f-9bfb-a5c3b189ec25",
+     "name": "해담은",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "36331f9d-d5a5-4081-ad67-8fafbc723a15",
+     "name": "돌섬흑돼지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3a4bb207-86c9-4182-b0cd-d2b7c5877f44",
+     "name": "한라전복",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e3c2ff40-e4c0-494e-a8ef-878f2b3fd308",
+     "name": "지은이네밥상",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a7084bce-0e3d-488d-96b7-1fb48acdee20",
+     "name": "범식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "af4e1aaf-bfb5-40b7-aef7-0545fa5b49f3",
+     "name": "곰막식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7069ddf8-2b2f-4492-96b8-577a428421b6",
+     "name": "자매국수",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8bfa6c2f-cb65-4d0e-8c24-937591e87218",
+     "name": "고국수 공항본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6839c1e9-ac77-4f73-a9ca-d3c5a749fe3a",
+     "name": "한성오메기떡",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ee3375f5-d8ed-40ec-a6fd-927d8a7cdd33",
+     "name": "이춘옥원조고등어쌈밥 제주애월본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4afcaddd-373d-44a7-9d63-bbae6ab19246",
+     "name": "수선화식당 협재본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6a830046-76c2-477d-8a7c-505541f6d1df",
+     "name": "소색채본",
+     "count": 1,
+     "topics": [
+      "디저트"
+     ]
+    },
+    {
+     "id": "e5bf311d-af3a-4830-85af-5e2fc2a6c6bd",
+     "name": "숙성도",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a3cd2638-51d6-4b1b-b45b-ae3dea2b45f7",
+     "name": "테이블링",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8d766820-1230-452a-b389-70a88cd66e1c",
+     "name": "돈이랑",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "460d7ea0-8605-4a20-8e67-d4f71d68d541",
+     "name": "가시식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "0ff6b8ad-60fb-4f50-9763-a651714f7761",
+     "name": "해월정",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9256e200-bbb7-4f7e-a708-70e691cca658",
+     "name": "성심조림",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e2ae1846-96a4-45ce-85d0-096ede46382a",
+     "name": "춘심이네",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "31e69b81-e019-41b9-8ea2-9856f4ab0e2f",
+     "name": "광어다",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "2761dd02-d4cc-4c42-a126-339457e05d7d",
+     "name": "도렐",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d20a67f8-bd1e-4d4c-bf13-c419a6515724",
+     "name": "미쁜제과",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "18e195b7-f071-4139-aeed-cdd3660f9f63",
+     "name": "하이리조트",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b25e1527-bdb3-4061-9f24-c8ed89ab7236",
+     "name": "김재훈고사리육개장",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f1d6ba58-b999-48ce-846e-e6b023fdf384",
+     "name": "순옥이네물회",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "956b6363-2cee-42ef-aa4a-812bf8a2862e",
+     "name": "돌하르방식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "973e4549-89e6-4a5a-b4f3-6b44d675b71a",
+     "name": "대윤흑돼지 서귀포올레시장점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8c309efa-baca-41db-98dc-9a0b6a1a343d",
+     "name": "고집돌우럭 제주공항점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6974d917-3049-49d0-8930-ae58936d85dd",
+     "name": "순옥이네 명가",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "074e5ffa-8f0f-40f8-a4fb-fc6d7884269a",
+     "name": "협재흑돼지 이어돈가 제주협재점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "d6f3cb5d-d502-4302-8c13-1469017b3845",
+     "name": "코시롱 애월흑돼지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "61cfdd44-2004-4147-b1a7-29be2c19b9c8",
+     "name": "바당길",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f67aa9e4-225b-422a-9089-50c9ec87db4a",
+     "name": "정가네밥상",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "162ccfc6-8cc1-4af3-9720-a6de6c29cc89",
+     "name": "우녁집 서귀포 올레시장점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9e1cdad0-514b-40d7-86d5-bbc43206d891",
+     "name": "미송식탁",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7684fad2-4602-4925-82e3-f0faf221e360",
+     "name": "태산감자탕 제주본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "3495d243-4b9e-4528-8c1f-14070755f47d",
+     "name": "부두식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4dd6043d-5ddd-44ff-a08c-aa5f8572538e",
+     "name": "제주 우대 노형본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b053515c-165d-4a71-908b-b20cf560a67b",
+     "name": "훈도 애월흑돼지 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4bb1f074-9a92-41c2-964c-3f016c67628a",
+     "name": "할매고등어쌈밥 함덕본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cb6b89c0-c058-412b-9f47-8235cea2fb4c",
+     "name": "먹돌고기국수 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8e138daa-e31c-4759-b30a-fbb3d3e01535",
+     "name": "만년호횟집 제주공항본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f402af8d-3b8b-4260-a759-c79bd9a68bc8",
+     "name": "모루쿠다 서귀포올레시장점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "717b0fb3-99f6-48ea-9619-2d59326a7505",
+     "name": "동진식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "dfc6c2af-d91d-4ab5-ab78-84fe59adefce",
+     "name": "제주미담",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "db42eee9-16e4-4551-8f02-5475f4408e2f",
+     "name": "제주탐몽",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "098067ac-5789-4cb0-8061-edaa2d53164d",
+     "name": "선채향",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7ca6b96f-e923-47fa-a2e4-cd52dc22130d",
+     "name": "은희네해장국본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b9ae1562-27c5-4336-ad23-c0afd7e388dc",
+     "name": "대우정",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "00e018a7-4b58-4c90-bd2e-5dc70bdaeacd",
+     "name": "고결 고등어",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6c4bbccc-c9be-47d3-bbe1-a8db2f760c5d",
+     "name": "나와산",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "cc2391e8-f01b-4cf0-b007-9938004fe5d1",
+     "name": "집의기록상점",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "kind": "dining",
+   "region": "gg-suwon",
+   "label": "수원",
+   "slug": "places-dining--gg-suwon",
+   "total": 6,
+   "counts": {
+    "디저트": 0,
+    "콘센트": 0,
+    "좌석|자리": 2,
+    "조용|소음": 0,
+    "혼밥|혼자": 3,
+    "1인분|일인분": 0,
+    "웨이팅|대기": 2,
+    "키오스크": 0,
+    "테이블 간격": 0,
+    "유아 의자|아기 의자|유아의자|아기의자": 0,
+    "노트북": 0,
+    "가방": 0,
+    "맵기|매운": 0,
+    "주차": 2
+   },
+   "places": [
+    {
+     "id": "cdead037-b391-42bb-bd0d-6e13c148874e",
+     "name": "유치회관",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "79fe5898-c04c-4fb0-9d85-989ca726cc09",
+     "name": "보영만두 본점",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "53af70a0-1b7b-4219-8663-e47572222e84",
+     "name": "가보정",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "55ac4345-182d-4136-ac6a-ea65ed00a87d",
+     "name": "진미통닭",
+     "count": 3,
+     "topics": []
+    },
+    {
+     "id": "d9ffb600-36e1-4648-acca-5b5b2778ea9f",
+     "name": "포크너 인계점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "77dd1237-dbdc-4e5b-8fdd-a13651548e86",
+     "name": "존앤진피자펍",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "e0e7d8c1-f2fb-43f1-b45d-368dee69919f",
+     "name": "본수원갈비",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "ec9cbe60-f65a-4d11-aaa0-d58d9bfde614",
+     "name": "무월 수원행궁점",
+     "count": 2,
+     "topics": []
+    },
+    {
+     "id": "464dc6b9-9a1a-49e5-80dd-6e1124f27f94",
+     "name": "대원옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "1897f449-807e-4d66-9da0-e31385e0c408",
+     "name": "홍화루",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "54894a11-1f0d-4cc0-a8dd-26c42c854506",
+     "name": "낙원갈비집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "94665c47-aa7d-4402-8a5d-c4b3b6f16921",
+     "name": "수원통닭거리",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e5441098-e024-4c06-a1d9-92fb0816d921",
+     "name": "고씨주방",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "fd7ec9a3-df0d-44af-8ec3-f1efd8bb1924",
+     "name": "논샬랑라운지",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "92e35a02-cce5-4003-b6e4-5dd8a3ff4e20",
+     "name": "운멜로랩",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "a930dc37-17fd-4a01-b17a-986b3e817673",
+     "name": "파앤피파스타하우스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "65c39716-f8e9-4fe1-b477-c57b3805dfec",
+     "name": "PORTO7 AK수원점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "ba16efdb-7202-4235-9d94-9c6c8b738c4f",
+     "name": "진다이표훠궈 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6d32ffda-287b-4966-a469-daf66373010e",
+     "name": "오니기리야",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "725d5cbe-44a0-47a3-b907-bbf89c789903",
+     "name": "할머니네집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "949d1ced-5618-44a1-9f8f-3756a4e2c01d",
+     "name": "신사강정육점식당",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e90398a1-1293-43b5-a41f-93d9fff20e81",
+     "name": "이나경송탄부대찌개",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "21b7abf5-f3b8-434d-a6ab-b13a111dda03",
+     "name": "코끼리만두",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8dd84741-289b-4f92-89ee-c452e1ffd696",
+     "name": "깡우동",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9f97cd0a-15ca-4452-9a47-f7d5040a288d",
+     "name": "운멜로",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "75b7bc6f-d4b5-41ff-ae01-fca3d808426d",
+     "name": "호우집",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "157f1fdb-ef18-42f2-bd5f-8f95e36a6a37",
+     "name": "연포갈비",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "8d39d373-bd51-4270-af0d-250f90f2f81f",
+     "name": "지동시장 순대타운",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5d1f80d6-b0bd-4d9d-9e88-06e6ece8f2b0",
+     "name": "고등반점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "6a8f462c-9398-482d-b8b6-c8fa4356a74d",
+     "name": "얌얌차",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "9973d4b9-2ecd-4a51-8406-772aa6f56eca",
+     "name": "츄플러스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f1f0798b-e92b-42a0-95aa-d507e2f0b8e2",
+     "name": "뽁식당 행궁동점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "e43fe3c5-306a-4c88-be78-26654ecd2666",
+     "name": "에그궁 행궁동본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b1a8fff8-a158-4677-a571-606c25d7f130",
+     "name": "대디스하우스 행궁동 본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c2c02d40-c1f7-42aa-85a1-624488953104",
+     "name": "콜마이키친",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "06d12b5b-4993-4f60-9179-04851e7157d1",
+     "name": "델템포하우스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "b1f814d6-325f-4d69-8677-aeb6428dbde0",
+     "name": "대게나라 수원점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "7e19071b-d915-4714-879b-439b2a7c2e57",
+     "name": "조기종의향미각 인계점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "872f1cc0-c513-4090-af4c-ef9a0d0e9993",
+     "name": "팔딱오리 수원본점",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "5ccb23da-dfd1-42e3-987d-0d866c0b9c41",
+     "name": "연밀 행궁동",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "c51c5182-cf50-4890-9f59-02209f78ac0f",
+     "name": "정성돈가스",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "f0c80f79-6528-4abc-9962-b17a6f8ece3c",
+     "name": "송죽면옥",
+     "count": 1,
+     "topics": []
+    },
+    {
+     "id": "4255d715-de57-4fbe-8bfe-07725ed76e5f",
+     "name": "깜보분식",
+     "count": 1,
+     "topics": []
+    }
+   ]
+  }
+ ]
+}

@@ -158,6 +158,12 @@ export function genrank(key: string, request = fetch, sleep = wait) {
     throw new Error("수집 지연. 기존 자료 유지");
   }
   return {
+    regional(slug: string, week: string) {
+      return get<import("../review/aggregate").Regional>(
+        "questions/" + encodeURIComponent(slug) + "/results",
+        week,
+      );
+    },
     async questions(category: string) {
       const data = await get<{ questions: Question[] }>(
         "categories/" + encodeURIComponent(category) + "/questions",
