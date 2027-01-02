@@ -41,8 +41,6 @@ export default function Editor({
   const [answers, setAnswers] = useState<Record<string, Answer>>({}),
     [own, setOwn] = useState(""),
     [notice, setNotice] = useState("");
-  const [event, setEvent] = useState(""),
-    [gift, setGift] = useState("");
   const rows = data.samples.filter((r) => r.kind === kind);
   const here = rows.find((r) => r.region === region);
   const sources = here ? [here] : rows;
@@ -63,14 +61,10 @@ export default function Editor({
     .filter(Boolean)
     .join(" ");
   const prefix = stage === 1 ? "주문하고 기다리며 남기는 글입니다. " : "";
-  const draft = body
-    ? (event === "yes" && gift.trim() ? gift.trim() + "\n" : "") + prefix + body
-    : "";
-  const ready =
-    !!draft && (event === "no" || (event === "yes" && !!gift.trim()));
+  const draft = body ? prefix + body : "";
   function reset() {
     if (
-      (body || gift) &&
+      body &&
       !window.confirm("이 방문에서 작성한 내용을 지우고 다시 시작할까요?")
     )
       return false;
@@ -79,8 +73,6 @@ export default function Editor({
     setAnswers({});
     setIndex(0);
     setOwn("");
-    setEvent("");
-    setGift("");
     setNotice("");
     return true;
   }
@@ -98,7 +90,7 @@ export default function Editor({
     setAnswers(next);
   }
   async function copy() {
-    if (!ready) return;
+    if (!draft) return;
     try {
       await navigator.clipboard.writeText(draft);
       setNotice("초안을 복사했어요.");
@@ -413,32 +405,7 @@ export default function Editor({
               placeholder="직접 경험한 내용을 적어 주세요"
             />
           </label>
-          <fieldset>
-            <legend>리뷰 이벤트에 참여하나요?</legend>
-            {[
-              ["no", "아니요"],
-              ["yes", "참여해요"],
-            ].map(([v, l]) => (
-              <button
-                key={v}
-                aria-pressed={event === v}
-                onClick={() => setEvent(v)}
-              >
-                {l}
-              </button>
-            ))}
-          </fieldset>
-          {event === "yes" && (
-            <label>
-              실제 혜택과 제공 조건
-              <input
-                value={gift}
-                onChange={(e) => setGift(e.target.value)}
-                placeholder="받았거나 받을 혜택을 밝혀 주세요"
-              />
-            </label>
-          )}
-          <button className={s.copy} disabled={!ready} onClick={copy}>
+          <button className={s.copy} disabled={!draft} onClick={copy}>
             <Copy size={18} />
             초안 복사
           </button>
